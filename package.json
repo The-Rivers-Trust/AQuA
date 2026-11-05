@@ -4,7 +4,8 @@
   "description": "AQuA spatial dashboard (ArcGIS Maps SDK for JavaScript + Calcite)",
   "scripts": {
     "start": "npx --yes http-server@14.1.1 . -p 8080 -c-1 -o",
-    "catchment:facts": "node scripts/catchment-facts.mjs"
+    "catchment:facts": "node scripts/catchment-facts.mjs",
+    "check:thresholds": "node scripts/check-thresholds.mjs"
   },
   "type": "module"
 }
