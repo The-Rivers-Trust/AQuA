@@ -92,6 +92,15 @@ Phones get a cut-down version for checking key results quickly. `js/phone.js` de
 - **Map layers, legend and basemap** open as panels over the map from the buttons at the top right (`js/map/tool-panels.js`); the same switches apply on every map (`js/map/layers-panel.js`).
 - **The river flow animation** is a custom WebGL layer (`js/map/river-network.js`), adapted from the NRS dashboard. It exists only for the flat map.
 
+### Visitor tracking (Microsoft Clarity)
+
+A short script at the top of `index.html` loads [Microsoft Clarity](https://clarity.microsoft.com), which records clicks, scrolling and replays of visits. Results are seen by signing in to Clarity. The project ID in the script is public by design.
+
+- It is **not loaded on `localhost` or `127.0.0.1`**, so local testing is not counted.
+- **No consent is asked for or passed to Clarity.** For visitors in the UK, EEA and Switzerland, Microsoft says that without a consent signal Clarity sets no cookies and gives each page view its own ID, so return visits are not linked and some features may be limited ([consent API](https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-consent-api-v2)). Having no cookies does not by itself settle the legal position: check with whoever handles data protection about a privacy notice and consent. If a consent banner is added, it should call `clarity('consentv2', …)`.
+- **Maps may not show in replays.** Microsoft says Clarity cannot render some `canvas` content, which is how the maps are drawn.
+- To remove it, delete the script from `index.html`.
+
 ## 5. The Esri API key: what it is and why it is needed
 
 ### Why it is needed
@@ -171,6 +180,7 @@ Esri's licensing does not cover everything on the map. Each of these has its own
 | **National Soil Map** | Cranfield University / LandIS data, served through an ArcGIS service. Check its licence for any required credit. |
 | **Water company storm overflow data** | Each company's published service. |
 | **Open River Network** | Rivers Trust data. |
+| **Microsoft Clarity** | Visitor tracking, under Microsoft's Clarity terms of use. Microsoft's Clarity FAQ says users must be told about it (section 4). |
 | **Social icons** | From Simple Icons (`img/social/`). |
 | **River flow animation code** | Adapted from an Esri sample (via the NRS dashboard). Check the sample's licence if the code is reused elsewhere. |
 
