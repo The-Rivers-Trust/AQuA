@@ -72,6 +72,19 @@ The README's project layout lists every file with a one-line description.
 | **Groups** | A card per citizen science group and a profile with a small map of its sites. |
 | **Quality Assurance** | Control blank counts and the E. coli blanks with their plate photos. |
 
+### Phones
+
+Phones get a cut-down version for checking key results quickly. `js/phone.js` decides what counts as a phone (a narrow window, or a short touch screen held sideways) and adds `isPhone` to the page; `css/phone.css` and a few scripts follow it. Tablets and desktops are unaffected.
+
+- Only the **Map**, **Catchments** and **Groups** tabs are shown, and there are no header filters.
+- The map opens on E. coli, with an E. coli / Phosphate switch and a tappable key under it. It keeps the home and basemap buttons; zoom is by pinching, and address search, map layers, the legend panel and the league table are left out.
+- When a group or catchment has been picked elsewhere, the map says so and offers **Show all sites**.
+- A tapped site shows its latest results first, and the map moves so the site stays visible above the panel.
+- On **Groups**, a picked group's page replaces the list. It leads with key results for the season (`js/tabs/group-results.js`: how many sites are in each band, and the highest E. coli and phosphate readings, each opening that site on the map), then a small map, then the profile with its text sections folded closed. The summary only counts and ranks readings; it says nothing about causes or safety.
+- Buttons are at least 44px for tapping, and a phone held sideways hides the title header (and with it the theme button) to give the page more height.
+- On **Catchments**, a list of catchments leads to one catchment's page: its approved summary and result bars, the metals note (folded closed), how it compares with the others, and a button to its sites on the map. The all-catchments table, the every-reading charts and the other catchments' summaries are left out.
+- A group that is only filled in because the picked catchment has just one doesn't open on the phone's Groups tab, or go into the address.
+
 ### Shared pieces worth knowing
 
 - **Thresholds** (what counts as "Low" or "High" phosphate and "Good" or "Bad" E. coli) are in `data/thresholds.json`, loaded and checked by `js/thresholds.js`. If the file has a mistake the dashboard shows a red message instead of starting.

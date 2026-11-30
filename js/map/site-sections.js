@@ -27,6 +27,7 @@ import { createSeasonBars } from "../charts/season-bars.js";
 import { escapeHtml, formatDate, formatNumber, formatSeason } from "../utils/format.js";
 import { POPUP_STYLESHEET } from "./map-common.js";
 import { openPhotos } from "./photo-viewer.js";
+import { isPhone } from "../phone.js";
 
 // surveys: the site's records, oldest first (surveysForSite), or omitted
 // for a panel without a Surveys section (the Metals map).
@@ -38,8 +39,11 @@ export function buildSitePanelContent(a, { surveys, season, middle }) {
   const root = document.createElement("div");
   root.className = "siteSections";
   root.insertAdjacentHTML("afterbegin", POPUP_STYLESHEET);
-  root.append(siteDetailsSection(a), middle(view));
-  if (view) root.append(surveysSection(view));
+  // On a phone the latest readings come first and the site's details last.
+  const details = siteDetailsSection(a);
+  const trends = middle(view);
+  const surveys_ = view ? surveysSection(view) : null;
+  root.append(...(isPhone() ? [surveys_, trends, details] : [details, trends, surveys_]).filter(Boolean));
   return root;
 }
 
@@ -157,7 +161,7 @@ function surveysSection(view) {
   } else {
     nav = Object.assign(document.createElement("span"), { className: "sectionHeadNote", textContent: "1 survey" });
   }
-  const el = section("siteSection--surveys", "Surveys", nav);
+  const el = section("siteSection--surveys", isPhone() ? "Latest results" : "Surveys", nav);
   const card = document.createElement("div");
   card.className = "surveyCard";
   el.append(card);
@@ -239,7 +243,10 @@ function surveyCard(s) {
       ${readingRow("ecoli", s.ecoli_cfu, s.ecoli_qa)}
     </div>`;
 
-  const parts = [top, sampleTimes(s), body, photoStrip(s)];
+  // A phone puts the two readings straight under the season.
+  const parts = isPhone()
+    ? [top, body.querySelector(".surveyReadings"), body, sampleTimes(s), photoStrip(s)]
+    : [top, sampleTimes(s), body, photoStrip(s)];
   // Free text, sometimes a paragraph - scrolled in its own small box.
   if (s.pollution_sources_combined) {
     const note = document.createElement("div");

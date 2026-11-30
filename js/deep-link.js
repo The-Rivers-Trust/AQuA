@@ -11,7 +11,8 @@
 
 import { fetchSites } from "./data/aqua-service.js";
 import { fetchOrganisations, groupForSlug, slugOf, slugify } from "./data/organisations.js";
-import { onFilterChange, getFilters, setSiteFilter } from "./filters.js";
+import { onFilterChange, getFilters, setSiteFilter, isImplied } from "./filters.js";
+import { isPhone } from "./phone.js";
 
 // True when the address asked for a group (so the first-visit tour offer
 // can stay out of the way).
@@ -44,7 +45,9 @@ export async function initGroupLink(filtersReady) {
   // Keep the address in step with the group filter.
   const sync = () => {
     const url = new URL(location.href);
-    const picked = getFilters().group;
+    // Not a phone's filled-in group: reloading would open that group's page
+    // instead of the catchment being looked at.
+    const picked = isPhone() && isImplied("group") ? null : getFilters().group;
     if (picked) url.searchParams.set("group", slugOf(picked, organisations[picked]));
     else url.searchParams.delete("group");
     url.searchParams.delete("catchment"); // only needed to arrive; the filter takes over

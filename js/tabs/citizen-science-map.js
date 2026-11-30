@@ -16,7 +16,8 @@ import { AQUA, METRICS, SITE_COLOR } from "../config.js";
 import { createLayers } from "../layers.js";
 import { classify, allBands } from "../metrics.js";
 import { fetchSites, fetchCitizenScience, recordsBySite, SITES_SPATIAL_REFERENCE } from "../data/aqua-service.js";
-import { onFilterChange, matchesFilters, filterWhereClause, hasActiveFilters, getSeason } from "../filters.js";
+import { onFilterChange, matchesFilters, filterWhereClause, hasActiveFilters, getSeason, clearSiteFilters, pickedFilterValues } from "../filters.js";
+import { isPhone, onPhoneChange } from "../phone.js";
 import { escapeHtml, formatSeason } from "../utils/format.js";
 import { renderLeagueTable } from "./league-table.js";
 import {
@@ -29,6 +30,7 @@ import { buildSitePanelContent, trendsSection } from "../map/site-sections.js";
 import { surveysForSite } from "../data/surveys.js";
 
 const SITES_VIEW = "sites"; // metric picker value for plain site markers
+const PHONE_METRIC = "ecoli"; // phones open on a result, not plain sites
 
 // Fields of the joined, client-side sites layer. Band fields (one per
 // metric, "<metric>_band") are added from METRICS so a new metric in
@@ -57,12 +59,13 @@ const state = {
   metric: SITES_VIEW,
   bands: new Set(), // legend bands picked for the current metric; empty = all
   leagueOpen: false,
+  needsFit: false, // the sites changed while the map was hidden
   layer: null,
 };
 
-export async function initCitizenScienceMap({ mapEl, metricControlEl, legendEl, leagueEl, leagueButtonEl, leagueDrawerEl, leagueCloseEl, hintEl }) {
+export async function initCitizenScienceMap({ mapEl, metricControlEl, legendEl, leagueEl, leagueButtonEl, leagueDrawerEl, leagueCloseEl, hintEl, phoneEls }) {
   state.mapEl = mapEl;
-  state.els = { metricControlEl, legendEl, leagueEl, leagueButtonEl, leagueDrawerEl, hintEl };
+  state.els = { metricControlEl, legendEl, leagueEl, leagueButtonEl, leagueDrawerEl, hintEl, phone: phoneEls };
 
   await setupMap(mapEl);
   // Clicking a site opens its panel under the map: site details, phosphate
@@ -83,13 +86,11 @@ export async function initCitizenScienceMap({ mapEl, metricControlEl, legendEl, 
   state.records = records;
   state.season = getSeason();
 
-  metricControlEl.addEventListener("calciteSelectChange", () => {
-    state.metric = metricControlEl.value;
-    // Band picks belong to one metric's bands - start fresh.
-    state.bands.clear();
-    applyWhereClause();
-    applyRenderer();
-  });
+  metricControlEl.addEventListener("calciteSelectChange", () => setMetric(metricControlEl.value));
+  phoneEls.metricEl.addEventListener("calciteSegmentedControlChange", () => setMetric(phoneEls.metricEl.value));
+  phoneEls.keyEl.addEventListener("click", onLegendClick);
+  phoneEls.filterClearEl.addEventListener("click", clearSiteFilters);
+  onPhoneChange(applyPhoneMode);
   legendEl.addEventListener("click", onLegendClick);
   leagueButtonEl.addEventListener("click", () => setLeagueOpen(!state.leagueOpen));
   leagueCloseEl.addEventListener("click", () => setLeagueOpen(false));
@@ -109,13 +110,48 @@ export async function initCitizenScienceMap({ mapEl, metricControlEl, legendEl, 
       return;
     }
     applyFilters();
-    await zoomToLayer(mapEl, state.layer);
+    // A hidden map has no size to zoom within - fit when it's next shown.
+    if (mapEl.clientWidth > 50) await zoomToLayer(mapEl, state.layer);
+    else state.needsFit = true;
+  });
+  document.getElementById("viewTabs").addEventListener("calciteTabChange", () => {
+    // After the tab switch has shown the map (main.js).
+    setTimeout(() => {
+      if (!state.needsFit || mapEl.clientWidth <= 50 || !state.layer) return;
+      state.needsFit = false;
+      zoomToLayer(mapEl, state.layer);
+    }, 150);
   });
 
   // Pick up a metric chosen while the data was still loading.
   state.metric = metricControlEl.value || SITES_VIEW;
+  applyPhoneMode(isPhone());
   await rebuildLayer();
   await zoomToLayer(mapEl, state.layer);
+}
+
+// ---------------------------------------------------------------------
+// What the map shows
+// ---------------------------------------------------------------------
+
+// From either picker (the side panel's, or the phone's), keeping both in step.
+function setMetric(metric) {
+  state.metric = metric;
+  const { metricControlEl, phone } = state.els;
+  metricControlEl.querySelectorAll("calcite-option").forEach((o) => { o.selected = o.value === metric; });
+  metricControlEl.value = metric;
+  phone.metricEl.querySelectorAll("calcite-segmented-control-item").forEach((item) => { item.checked = item.value === metric; });
+  // Band picks belong to one metric's bands - start fresh.
+  state.bands.clear();
+  applyWhereClause();
+  applyRenderer();
+}
+
+// A phone has no plain-sites view and no league table.
+function applyPhoneMode(phone) {
+  if (!phone) return;
+  if (state.leagueOpen) setLeagueOpen(false);
+  setMetric(state.metric === SITES_VIEW ? PHONE_METRIC : state.metric);
 }
 
 // ---------------------------------------------------------------------
@@ -269,13 +305,18 @@ function renderLeague() {
   });
 }
 
-// From the league table: the map zooms to the site (the drawer stays open)
-// and its panel opens.
-async function showSiteOnMap(siteName) {
-  const graphic = state.layer.source.find((g) => g.attributes.site_name === siteName);
+// From the league table, or a phone's group results: the map zooms to the
+// site (the league drawer, if open, stays open) and its panel opens.
+export async function showSiteOnMap(siteName) {
+  const graphic = state.layer?.source.find((g) => g.attributes.site_name === siteName);
   if (!graphic) return;
-  selectSite(state.mapEl, graphic);
-  await state.mapEl.goTo({ target: graphic.geometry, zoom: 13 });
+  // On a phone the panel covers most of the map, so zoom first and let the
+  // panel then move the site into the part still showing.
+  if (!isPhone()) selectSite(state.mapEl, graphic);
+  // An interrupted zoom (a touch on the map) must still open the panel.
+  await state.mapEl.goTo({ target: graphic.geometry, zoom: 13 }).catch(() => {});
+  // Not if the filters have moved on while the map was zooming.
+  if (isPhone() && matchesFilters(graphic.attributes)) selectSite(state.mapEl, graphic);
 }
 
 // ---------------------------------------------------------------------
@@ -284,6 +325,7 @@ async function showSiteOnMap(siteName) {
 
 function renderLegend() {
   const { legendEl } = state.els;
+  renderPhoneBar();
   const graphics = state.layer.source.toArray().filter((g) => matchesFilters(g.attributes));
   const withRecord = graphics.filter((g) => g.attributes.has_record).length;
   const season = escapeHtml(formatSeason(state.season) || "–");
@@ -327,12 +369,43 @@ function renderLegend() {
     ${filteredNote}`;
 }
 
+// The phone's version of the key: the same tappable bands and counts, laid
+// out compactly, plus what the map is narrowed to.
+function renderPhoneBar() {
+  const { keyEl, filterEl, filterTextEl } = state.els.phone;
+  const graphics = state.layer.source.toArray().filter((g) => matchesFilters(g.attributes));
+
+  filterEl.hidden = !hasActiveFilters();
+  filterTextEl.textContent = `${pickedFilterValues().join(", ")} · ${graphics.length} ${graphics.length === 1 ? "site" : "sites"}`;
+
+  if (state.metric === SITES_VIEW) {
+    keyEl.innerHTML = "";
+    return;
+  }
+  const metric = METRICS[state.metric];
+  const picking = state.bands.size > 0;
+  const rows = allBands(state.metric)
+    .map((band) => legendToggleRow({
+      key: band.key,
+      swatchHtml: swatch(band.color),
+      label: band.label,
+      count: graphics.filter((g) => g.attributes[`${state.metric}_band`] === band.key).length,
+      selected: state.bands.has(band.key),
+      picking,
+    }))
+    .join("");
+  keyEl.innerHTML = `
+    <p class="phoneKeyTitle">${escapeHtml(metric.label)} (${escapeHtml(metric.unit)}), ${escapeHtml(formatSeason(state.season) || "–")}. Tap a site for its results.</p>
+    <ul class="phoneKeyList" aria-label="Filter the map by ${escapeHtml(metric.label)} band">${rows}</ul>`;
+}
+
 function onLegendClick(event) {
+  const legendEl = event.currentTarget; // the side panel's key, or the phone's
   const { changed, key } = handleLegendPick(event, state.bands);
   if (!changed) return;
   applyWhereClause();
   refreshViews();
-  restoreLegendFocus(state.els.legendEl, key);
+  restoreLegendFocus(legendEl, key);
 }
 
 // " (0.10–0.30)" style range text for banded metrics whose labels don't

@@ -11,11 +11,15 @@
 // Each card can also carry a Metals note (lab results, no season) with its
 // own approval, shown the same way: public once approved, with ?drafts before.
 // The header filters narrow which catchments are listed.
+// A phone shows less: a list of catchments, then the picked one's own page
+// (its summary, how it compares, and the way to its sites on the map) - no
+// table, reading charts or other catchments' summaries.
 // =====================================================================
 
 import { METRICS } from "../config.js";
 import { fetchSites, fetchCitizenScience } from "../data/aqua-service.js";
-import { onFilterChange, matchesFilters, getFilters, getSeason, setSiteFilter } from "../filters.js";
+import { onFilterChange, matchesFilters, getFilters, getSeason, setSiteFilter, clearSiteFilters } from "../filters.js";
+import { isPhone, onPhoneChange } from "../phone.js";
 import { escapeHtml, formatDate, formatSeason } from "../utils/format.js";
 import { computeCatchments, catchmentTableHtml, comparisonHtml, sortCatchmentsBy } from "./catchment-table.js";
 
@@ -53,10 +57,25 @@ export async function initCatchmentSummaries({ containerEl: el }) {
     if (card) {
       const name = card.dataset.catchment;
       const same = getFilters().catchment === name;
+      // A phone has no header filters, so a group picked earlier mustn't
+      // quietly narrow the catchment's map.
+      if (isPhone()) clearSiteFilters();
       setSiteFilter("catchment", same ? null : name);
+      if (isPhone()) containerEl.scrollTop = 0; // its page starts at the top
       return;
     }
-    if (event.target.closest("[data-clear-catchment]")) { setSiteFilter("catchment", null); return; }
+    if (event.target.closest("[data-clear-catchment]")) {
+      if (isPhone()) {
+        clearSiteFilters();
+        containerEl.scrollTop = 0;
+      } else {
+        setSiteFilter("catchment", null);
+      }
+      return;
+    }
+    if (event.target.closest("[data-open-map]")) {
+      document.querySelector('calcite-tab-title[data-view="map"]')?.click();
+    }
   });
   containerEl.addEventListener("keydown", (event) => {
     const header = event.target.closest?.("th[data-sort]");
@@ -66,6 +85,7 @@ export async function initCatchmentSummaries({ containerEl: el }) {
     }
   });
   onFilterChange(render);
+  onPhoneChange(render);
   render();
 }
 
@@ -73,7 +93,7 @@ let catchmentRows = [];
 
 // A card for every catchment (with its site count); picking one is the
 // same as picking it in the header.
-function catchmentCardsHtml(selected) {
+function catchmentCardsHtml(selected, intro = "Select a catchment below to see how it compares with the others.") {
   const counts = new Map();
   for (const a of siteAttributes) if (a.Catchment) counts.set(a.Catchment, (counts.get(a.Catchment) ?? 0) + 1);
   const cards = [...counts.keys()].sort((a, b) => a.localeCompare(b, "en-GB")).map((name) => {
@@ -86,7 +106,7 @@ function catchmentCardsHtml(selected) {
   const buttons = selected ? `<div class="groupDetailButtons catchmentButtons">
       <calcite-button appearance="outline" kind="neutral" scale="s" icon-start="x" data-clear-catchment>Back to all catchments</calcite-button>
     </div>` : "";
-  return `<p class="summaryIntro">Select a catchment below to see how it compares with the others.</p>
+  return `<p class="summaryIntro">${intro}</p>
     <div class="groupGrid">${cards}</div>${buttons}`;
 }
 
@@ -118,6 +138,13 @@ function render() {
   // shows how it compares, rather than filtering the table.
   const selected = getFilters().catchment;
   catchmentRows = computeCatchments(siteAttributes, records, season);
+  if (isPhone()) {
+    gridWatcher.disconnect();
+    containerEl.innerHTML = selected
+      ? phonePageHtml(selected, season)
+      : `${intro}${catchmentCardsHtml(null, "Tap a catchment to see its results.")}`;
+    return;
+  }
   const overview = `
     ${catchmentCardsHtml(selected)}
     ${comparisonHtml(catchmentRows, selected)}
@@ -132,7 +159,7 @@ function render() {
 
   containerEl.innerHTML = `${intro}${overview}${aiNote}${
     visible.length
-      ? `<div class="summaryGrid">${visible.map(cardHtml).join("")}</div>`
+      ? `<div class="summaryGrid">${visible.map((s) => cardHtml(s)).join("")}</div>`
       : `<p class="muted">${emptyMessage(season, inFilters)}</p>`
   }`;
 
@@ -142,6 +169,24 @@ function render() {
     alignCards(grid);
     gridWatcher.observe(grid);
   }
+}
+
+// ---------------------------------------------------------------------
+// Phones: one catchment's page
+// ---------------------------------------------------------------------
+
+function phonePageHtml(name, season) {
+  const summary = summaries.find((s) => s.catchment === name && s.season === season && (s.approved || showDrafts));
+  const pending = `
+    <h3 class="phoneCatchmentTitle">${escapeHtml(name)} Catchment</h3>
+    <p class="muted">The summary for ${escapeHtml(formatSeason(season) || "this season")} is still being prepared.</p>`;
+  return `
+    <div class="groupDetailButtons phoneBack">
+      <calcite-button appearance="outline" kind="neutral" scale="s" icon-start="x" data-clear-catchment>Back to all catchments</calcite-button>
+    </div>
+    ${summary ? cardHtml(summary, true) : pending}
+    ${comparisonHtml(catchmentRows, name)}
+    <button type="button" class="phoneMapButton" data-open-map>See these sites on the map</button>`;
 }
 
 // Cards hold different amounts of text, which would leave each one's bars
@@ -175,7 +220,8 @@ function emptyMessage(season, inFilters) {
 // One catchment's card
 // ---------------------------------------------------------------------
 
-function cardHtml(s) {
+// foldMetals (phones): the metals note starts closed.
+function cardHtml(s, foldMetals = false) {
   const f = s.facts;
   const paragraphs = s.summary.split(/\n{2,}/).map((p) => `<p>${escapeHtml(p)}</p>`).join("");
   const draft = !s.approved;
@@ -191,13 +237,15 @@ function cardHtml(s) {
         ${bandBar("phosphate", f.phosphate)}
         ${bandBar("ecoli", f.ecoli)}
       </div>
-      ${s.metals && (s.metals.approved || showDrafts) ? metalsHtml(s.metals) : ""}
+      ${s.metals && (s.metals.approved || showDrafts) ? (foldMetals ? foldedHtml(metalsHtml(s.metals)) : metalsHtml(s.metals)) : ""}
       <footer class="summaryFoot">
         AI-assisted summary${s.approved && s.reviewedAt ? `, reviewed ${escapeHtml(formatDate(s.reviewedAt))}` : ""}.
         Based on ${f.sitesSurveyed} surveys in ${escapeHtml(formatSeason(s.season))}.
       </footer>
     </article>`;
 }
+
+const foldedHtml = (html) => `<details class="profileFold metalsFold"><summary>Metals (lab results)</summary>${html}</details>`;
 
 // The lab metals note: the text, then how many of the sampled sites each
 // metal people ask about was detected at (no thresholds, so counts only).

@@ -17,12 +17,15 @@ index.html            page structure: header, tabs, map, panels
 css/
   theme.css           app colour/spacing tokens, built on Calcite's variables
   layout.css          page layout
+  phone.css           the phone layout (only applies in phone mode, see js/phone.js)
   popup.css           site pop-up styles (loaded inside the pop-up - it's in the map's shadow DOM)
 js/
   main.js             start-up: theme, tab switching, each tab's init
   config.js           service URLs, field names, map start position (metric bands come from
                       data/thresholds.json via thresholds.js)
   thresholds.js       loads and checks data/thresholds.json
+  phone.js            decides what counts as a phone and marks the page (html.isPhone). Phones get
+                      three tabs, no header filters, a simpler map, and latest results first
   metrics.js          classify(metric, value) → band, using the thresholds
   arcgis-setup.js     gives the ArcGIS SDK the Esri API key (ESRI_API_KEY in config.js; basemaps only,
                       restricted to the site's addresses, expires 17 Nov 2027)
@@ -71,6 +74,8 @@ js/
                             the header is highlighted and a panel shows how it ranks against the others
     groups-tab.js           a card per citizen science group (with its site count), and the picked
                             group's profile from data/organisations.json, with a static map of its sites over the Open River Network
+    group-results.js        phones only: the key results at the top of a group's page (sites per
+                            band, and the highest reading of each)
     downstream-plots.js     one chart per catchment, sites upstream -> downstream by the
                             sites layer's Number field; phosphate, E. coli or any metal
   charts/

@@ -89,18 +89,35 @@ export function initSitePanel(mapEl, { render }) {
     }
   }
 
-  // Opening the panel shortens the map, so a site near the bottom edge
-  // can end up under it - bring it back into view (keeping the zoom).
+  // Opening the panel shortens the map, or (on narrower screens, where it's
+  // a sheet over the map) covers part of it, so the site can end up out of
+  // sight - bring it into the part still showing (keeping the zoom).
   function keepInView(graphic) {
     setTimeout(() => {
       if (selected !== graphic) return;
       const view = mapEl.view;
       const p = view.toScreen(graphic.geometry);
-      const margin = 40;
-      if (p.x < margin || p.y < margin || p.x > view.width - margin || p.y > view.height - margin) {
-        mapEl.goTo({ center: graphic.geometry });
+      const { width, height } = uncovered();
+      const margin = Math.min(40, width / 4, height / 4);
+      if (p.x < margin || p.y < margin || p.x > width - margin || p.y > height - margin) {
+        // The map centre that puts the site in the middle of that part.
+        const center = view.toMap({ x: view.width / 2 + p.x - width / 2, y: view.height / 2 + p.y - height / 2 });
+        if (center) mapEl.goTo({ center });
       }
     }, 400);
+  }
+
+  // How much of the map, from its top left, the panel leaves showing.
+  function uncovered() {
+    const map = mapEl.getBoundingClientRect();
+    const panel = panelEl.getBoundingClientRect();
+    let { width, height } = map;
+    const overlaps = panel.left < map.right && panel.right > map.left && panel.top < map.bottom && panel.bottom > map.top;
+    if (overlaps) {
+      if (panel.left > map.left + 1) width = panel.left - map.left; // down the right
+      else if (panel.top > map.top) height = panel.top - map.top; // along the bottom
+    }
+    return { width, height };
   }
 
   function clear() {

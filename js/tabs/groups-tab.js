@@ -6,12 +6,17 @@
 // profile has the same three sections - About, Catchment Concerns and
 // Questions, Links and Socials - read from data/organisations.json (only
 // some groups have filled theirs in so far), with a small map of the
-// group's sites beside it. No readings are shown here.
+// group's sites beside it. No readings are shown here, except on a phone:
+// there the picked group's page replaces the cards and leads with its key
+// results (group-results.js), then the map, then a folded-up profile.
 // =====================================================================
 
-import { fetchSites } from "../data/aqua-service.js";
+import { fetchSites, fetchCitizenScience } from "../data/aqua-service.js";
+import { isPhone, onPhoneChange } from "../phone.js";
+import { groupResultsHtml } from "./group-results.js";
+import { showSiteOnMap } from "./citizen-science-map.js";
 import { fetchOrganisations, groupLink } from "../data/organisations.js";
-import { onFilterChange, getFilters, setSiteFilter } from "../filters.js";
+import { onFilterChange, getFilters, setSiteFilter, clearSiteFilters, getSeason, isImplied } from "../filters.js";
 import { MAP, RIVER_NETWORK } from "../config.js";
 import { followBasemap } from "../map/basemaps.js";
 import { escapeHtml } from "../utils/format.js";
@@ -42,6 +47,7 @@ const PIN_SYMBOL = {
 
 let sites = [];
 let organisations = {};
+let records = null; // citizen science records, for the phone's key results
 let containerEl = null;
 let mini = null; // the small map: { mapEl, layer, Graphic, Extent }, set up once
 let shownGroup = null; // the group the small map is showing
@@ -55,7 +61,12 @@ export async function initGroupsTab({ containerEl: el }) {
   containerEl = el;
   containerEl.innerHTML = `<p class="muted">Loading…</p>`;
   try {
-    const [siteFeatures, orgs] = await Promise.all([fetchSites(), fetchOrganisations()]);
+    const [siteFeatures, orgs, surveyRecords] = await Promise.all([
+      fetchSites(),
+      fetchOrganisations(),
+      fetchCitizenScience().catch(() => null), // the profiles still work without them
+    ]);
+    records = surveyRecords;
     sites = siteFeatures.map((f) => ({ ...f.attributes, geometry: f.geometry })); // WGS84 points, for the small map
     organisations = orgs;
   } catch (error) {
@@ -80,11 +91,13 @@ export async function initGroupsTab({ containerEl: el }) {
           <calcite-button appearance="outline" kind="neutral" scale="s" icon-start="x" data-clear-group>Back to all groups</calcite-button>
         </div>
       </div>
+      <div class="groupResults" data-results></div>
       <div class="groupBody">
         <div class="groupProfile" data-profile></div>
         <aside class="groupMapPanel" aria-label="Map of the group's sites">
           <!-- A picture, not a control: no panning, zooming, pop-ups or keyboard focus (inert). -->
           <arcgis-map class="groupMap" data-map inert center="${MAP.center.join(",")}" zoom="${MAP.zoom}"></arcgis-map>
+          <button type="button" class="groupMapButton" data-open-map>See these sites on the main map</button>
         </aside>
       </div>
     </section>`;
@@ -94,21 +107,43 @@ export async function initGroupsTab({ containerEl: el }) {
     if (card) {
       const name = card.dataset.group;
       scrollToDetail = getFilters().group !== name;
+      // A phone has no header filters, so a catchment or river picked
+      // earlier mustn't quietly narrow the group's map.
+      if (isPhone()) clearSiteFilters();
       setSiteFilter("group", getFilters().group === name ? null : name);
       return;
     }
     if (event.target.closest("[data-clear-group]")) {
-      setSiteFilter("group", null);
+      if (isPhone()) {
+        clearSiteFilters();
+        containerEl.scrollTop = 0;
+      } else {
+        setSiteFilter("group", null);
+      }
+      return;
+    }
+    if (event.target.closest("[data-open-map]")) {
+      openMapTab();
+      return;
+    }
+    const highest = event.target.closest("[data-site]");
+    if (highest) {
+      openMapTab();
+      // Once the map is showing again it has a size to zoom within.
+      setTimeout(() => showSiteOnMap(highest.dataset.site), 400);
       return;
     }
     const copy = event.target.closest("[data-copy-link]");
     if (copy) copyGroupLink(copy);
   });
   onFilterChange(render);
+  onPhoneChange(render);
   // Arriving with a group already picked (from a link): bring its profile into view.
   scrollToDetail = Boolean(getFilters().group);
   render();
 }
+
+const openMapTab = () => document.querySelector('calcite-tab-title[data-view="map"]')?.click();
 
 // The picked group's shareable address (?group=...) onto the clipboard.
 async function copyGroupLink(button) {
@@ -142,10 +177,14 @@ function groupList() {
 
 function render() {
   const groups = groupList();
-  const selected = groups.find((g) => g.name === getFilters().group) ?? null;
+  // On a phone, picking a catchment mustn't turn this tab into the one
+  // group it happens to have: only a group actually picked opens its page.
+  const picked = isPhone() && isImplied("group") ? null : getFilters().group;
+  const selected = groups.find((g) => g.name === picked) ?? null;
 
   containerEl.querySelector("[data-grid]").innerHTML = groups.map((g) => groupCardHtml(g, g === selected)).join("");
   containerEl.querySelector("[data-hint]").hidden = Boolean(selected);
+  containerEl.classList.toggle("hasGroup", Boolean(selected));
   const detail = containerEl.querySelector("[data-detail]");
   detail.hidden = !selected;
 
@@ -155,10 +194,17 @@ function render() {
     containerEl.querySelector("[data-title]").textContent = selected.name;
     containerEl.querySelector("[data-sub]").textContent = `${siteCount(selected.siteCount)} · ${where}`;
     containerEl.querySelector("[data-profile]").innerHTML = hasContent(org)
-      ? profileHtml(org)
+      ? profileHtml(org, isPhone())
       : `<p class="muted profileEmpty">This group's profile is coming soon.</p>`;
+    containerEl.querySelector("[data-results]").innerHTML = isPhone()
+      ? groupResultsHtml(sites.filter((s) => s.case_study_group === selected.name), records, getSeason())
+      : "";
     showSites(selected.name);
-    if (scrollToDetail) detail.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (scrollToDetail) {
+      // A phone's group page replaces the cards, so it starts at the top.
+      if (isPhone()) containerEl.scrollTop = 0;
+      else detail.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   }
   scrollToDetail = false;
 }
@@ -271,18 +317,27 @@ function hasContent(org) {
 
 // The same three sections for every organisation; a section with nothing
 // in it is left out.
-function profileHtml(org) {
-  const about = (org.about ?? []).length ? `
+// folded (phones): the two text sections start closed, to keep the page short.
+function profileHtml(org, folded) {
+  const textSection = (title, body) => folded
+    ? `
+      <details class="profileSection profileFold">
+        <summary>${title}</summary>
+        ${body}
+      </details>`
+    : `
       <section class="profileSection">
-        <h4>About</h4>
-        ${org.about.map((t) => `<p>${escapeHtml(t)}</p>`).join("")}
-      </section>` : "";
+        <h4>${title}</h4>
+        ${body}
+      </section>`;
 
-  const concerns = (org.concernsAndQuestions ?? []).length ? `
-      <section class="profileSection">
-        <h4>Catchment Concerns and Questions</h4>
-        <ul class="profileList">${org.concernsAndQuestions.map((q) => `<li>${escapeHtml(q)}</li>`).join("")}</ul>
-      </section>` : "";
+  const about = (org.about ?? []).length
+    ? textSection("About", org.about.map((t) => `<p>${escapeHtml(t)}</p>`).join(""))
+    : "";
+
+  const concerns = (org.concernsAndQuestions ?? []).length
+    ? textSection("Catchment Concerns and Questions", `<ul class="profileList">${org.concernsAndQuestions.map((q) => `<li>${escapeHtml(q)}</li>`).join("")}</ul>`)
+    : "";
 
   const socials = LINK_TYPES.filter((t) => isHttps(org.links?.[t.key])).map((t) => `
           <a class="socialLink" href="${escapeHtml(org.links[t.key])}" target="_blank" rel="noopener noreferrer">

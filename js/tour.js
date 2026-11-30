@@ -14,8 +14,9 @@
 // Esc closes it. Other keys (including the map shortcuts) do nothing.
 // =====================================================================
 
+import { isPhone } from "./phone.js";
+
 const SEEN_KEY = "aqua-tour-seen";
-const PHONE = "(max-width: 720px)";
 const GAP = 14; // card to spotlight
 const PAD = 6; // spotlight around its target
 
@@ -126,10 +127,6 @@ const STEPS = [
 ];
 
 let state = null; // { index, els, opener, onKey, onResize } while the tour is open
-
-export function isPhone() {
-  return window.matchMedia(PHONE).matches;
-}
 
 // ---------------------------------------------------------------------
 // Start / stop

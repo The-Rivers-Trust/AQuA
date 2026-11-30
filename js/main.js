@@ -11,6 +11,7 @@
 // =====================================================================
 
 import "./arcgis-setup.js"; // the Esri API key, before anything uses a map
+import { isPhone, onPhoneChange } from "./phone.js";
 import { initTheme } from "./theme.js";
 import { initFilters } from "./filters.js";
 import { initShortcuts } from "./shortcuts.js";
@@ -35,6 +36,13 @@ const TAB_INITS = {
     leagueDrawerEl: document.getElementById("csLeagueDrawer"),
     leagueCloseEl: document.getElementById("leagueClose"),
     hintEl: document.getElementById("csHint"),
+    phoneEls: {
+      metricEl: document.getElementById("csPhoneMetric"),
+      keyEl: document.getElementById("csPhoneKey"),
+      filterEl: document.getElementById("csPhoneFilter"),
+      filterTextEl: document.getElementById("csPhoneFilterText"),
+      filterClearEl: document.getElementById("csPhoneFilterClear"),
+    },
   }),
   metals: () => initMetalsMap({
     mapEl: document.getElementById("metalsMap"),
@@ -88,6 +96,16 @@ function initViewSwitching() {
   // keyboard users - see .viewTabs.pointerFocus in layout.css.
   nav.addEventListener("pointerdown", () => nav.classList.add("pointerFocus"));
   nav.addEventListener("keydown", () => nav.classList.remove("pointerFocus"));
+}
+
+// Phones show only some of the tabs (css/phone.css). If one that's left
+// off is open when the window becomes phone sized, go back to the map.
+const PHONE_VIEWS = ["map", "catchments", "groups"];
+
+function leaveDesktopOnlyTab(phone) {
+  const nav = document.getElementById("viewTabs");
+  const open = nav.querySelector("calcite-tab-title[selected]")?.dataset.view;
+  if (phone && open && !PHONE_VIEWS.includes(open)) nav.querySelector('calcite-tab-title[data-view="map"]').click();
 }
 
 async function initHeaderFilters() {
@@ -151,6 +169,7 @@ initShortcuts();
 filtersReady = initHeaderFilters();
 filtersReady.catch((error) => console.error("AQuA dashboard: filters failed to start:", error));
 initViewSwitching();
+onPhoneChange(leaveDesktopOnlyTab);
 startTab("map"); // the tab marked selected in index.html
 initGroupLink(filtersReady).catch((error) => console.error("AQuA dashboard: group link failed:", error));
 initTour(document.getElementById("tourButton"), { offer: !arrivedByGroupLink() });

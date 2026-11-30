@@ -77,6 +77,22 @@ export function setSiteFilter(key, value) {
   update({ [key]: value || null }, key);
 }
 
+// Clears every site filter, as the header's Reset filters button does.
+export function clearSiteFilters() {
+  update(Object.fromEntries(SITE_FILTER_KEYS.map((key) => [key, null])), null);
+}
+
+// True when a filter's value was only filled in from a narrower pick.
+export function isImplied(key) {
+  return implied.has(key);
+}
+
+// The values actually picked (not the ones filled in from them), narrowest
+// first - for saying what the map is narrowed to.
+export function pickedFilterValues() {
+  return SITE_FILTER_KEYS.filter((key) => filters[key] != null && !implied.has(key)).map((key) => filters[key]).reverse();
+}
+
 // As matchesFilters, but ignoring one site filter ("river" for tabs that
 // show whole catchments). Picking a river fills in its catchment, so the
 // catchment filter still narrows things.
@@ -126,9 +142,7 @@ export function initFilters({ seasonEl, siteFilterEls, clearEl, countEl, siteAtt
   renderSiteFilterOptions();
 
   // Clears the site filters only - the season stays as chosen.
-  clearEl.addEventListener("click", () => {
-    update(Object.fromEntries(SITE_FILTER_KEYS.map((key) => [key, null])), null);
-  });
+  clearEl.addEventListener("click", clearSiteFilters);
 
   updateSummary();
 }

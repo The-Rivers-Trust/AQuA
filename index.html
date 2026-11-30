@@ -30,6 +30,7 @@
   <link rel="stylesheet" href="css/theme.css" />
   <link rel="stylesheet" href="css/layout.css" />
   <link rel="stylesheet" href="css/tour.css" />
+  <link rel="stylesheet" href="css/phone.css" />
 </head>
 
 <body>
@@ -62,10 +63,10 @@
          first are only initialised the first time they're opened. -->
     <div class="appBody">
       <calcite-tab-nav class="viewTabs" id="viewTabs">
-        <calcite-tab-title data-view="map" selected>Citizen Science Map</calcite-tab-title>
+        <calcite-tab-title data-view="map" selected><span class="tabFull">Citizen Science Map</span><span class="tabShort">Map</span></calcite-tab-title>
         <calcite-tab-title data-view="metals">Metals Map</calcite-tab-title>
         <calcite-tab-title data-view="downstream">Downstream Plots</calcite-tab-title>
-        <calcite-tab-title data-view="catchments">Catchment Explorer</calcite-tab-title>
+        <calcite-tab-title data-view="catchments"><span class="tabFull">Catchment Explorer</span><span class="tabShort">Catchments</span></calcite-tab-title>
         <calcite-tab-title data-view="groups">Groups</calcite-tab-title>
         <calcite-tab-title data-view="data">Quality Assurance</calcite-tab-title>
       </calcite-tab-nav>
@@ -115,6 +116,18 @@
                   <p class="muted hint" data-legend-empty>Switch on a layer in Map layers to see its legend here.</p>
                 </div>
               </calcite-panel>
+            </div>
+            <!-- Phones only (js/phone.js): takes the place of the side panel - which result to show, and its key. -->
+            <div class="phoneBar" id="csPhoneBar">
+              <div class="phoneFilter" id="csPhoneFilter" hidden>
+                <span class="phoneFilterText" id="csPhoneFilterText"></span>
+                <button type="button" class="phoneFilterClear" id="csPhoneFilterClear">Show all sites</button>
+              </div>
+              <calcite-segmented-control id="csPhoneMetric" width="full" scale="l" aria-label="Result to show">
+                <calcite-segmented-control-item value="ecoli" checked>E. coli</calcite-segmented-control-item>
+                <calcite-segmented-control-item value="phosphate">Phosphate</calcite-segmented-control-item>
+              </calcite-segmented-control>
+              <div class="phoneKey" id="csPhoneKey"></div>
             </div>
             <!-- Slides up over the lower half of the map from the League table button (js/tabs/citizen-science-map.js). -->
             <div class="leagueDrawer" id="csLeagueDrawer" hidden>

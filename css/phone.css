@@ -1,0 +1,472 @@
+/* =====================================================================
+   PHONE
+   Everything here applies only in phone mode (html.isPhone, set by
+   js/phone.js), so the desktop layout is untouched. The one exception is
+   hiding the phone-only elements the rest of the time.
+   ===================================================================== */
+
+.phoneBar,
+.tabShort {
+  display: none;
+}
+
+/* ---- Header: the title and theme button; no filters (picking a group or
+   catchment is done inside those tabs) ---- */
+.isPhone calcite-navigation-logo {
+  display: flex;
+}
+
+.isPhone .headerFilters {
+  display: none;
+}
+
+/* ---- Three tabs, sharing the width ---- */
+.isPhone .tabFull {
+  display: none;
+}
+
+/* A tab title won't centre its own label, so the label is given the tab's
+   width (a third of the screen, less the title's padding). */
+.isPhone .tabShort {
+  display: inline-block;
+  width: calc(33.333vw - 40px);
+  text-align: center;
+}
+
+.isPhone .viewTabs calcite-tab-title[data-view="metals"],
+.isPhone .viewTabs calcite-tab-title[data-view="downstream"],
+.isPhone .viewTabs calcite-tab-title[data-view="data"] {
+  display: none;
+}
+
+.isPhone .viewTabs {
+  padding-inline: 0;
+}
+
+.isPhone .viewTabs calcite-tab-title {
+  flex: 1 1 0;
+}
+
+/* ---- Map: the phone bar replaces the side panel ---- */
+.isPhone .view[data-view="map"] .sidePanel {
+  display: none;
+}
+
+.isPhone .phoneBar {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  padding-bottom: max(var(--space-3), env(safe-area-inset-bottom));
+  background: var(--bg-page);
+  border-top: 1px solid var(--border);
+}
+
+/* Pinch zooms, so no zoom buttons; the layer tools, key panel, league
+   table and address search are left to bigger screens. */
+.isPhone .view[data-view="map"] arcgis-zoom,
+.isPhone .view[data-view="map"] arcgis-search,
+.isPhone .view[data-view="map"] .layersAction,
+.isPhone .view[data-view="map"] .legendAction,
+.isPhone .view[data-view="map"] #leagueButton {
+  display: none !important;
+}
+
+/* No search box to stay below, so the basemap panel can use the height. */
+.isPhone .view[data-view="map"] .toolPanel {
+  top: 8px;
+  height: calc(100% - 48px);
+}
+
+.isPhone .phoneFilter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: 13px;
+}
+
+.isPhone .phoneFilter[hidden] {
+  display: none;
+}
+
+.isPhone .phoneFilterText {
+  min-width: 0;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.isPhone .phoneFilterClear {
+  flex: none;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  font: inherit;
+  color: var(--text-primary);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.isPhone .phoneKeyTitle {
+  margin: 0 0 var(--space-2);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* The key's bands two to a row, each big enough to tap. */
+.isPhone .phoneKeyList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-1) var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.isPhone .phoneKeyList .legendRow {
+  width: 100%;
+  min-height: 44px;
+  font-size: 12.5px;
+  line-height: 1.25;
+}
+
+/* ---- Site sheet ---- */
+/* Tall enough for the latest readings, leaving a strip of map above for
+   the site itself. */
+.isPhone .view[data-view="map"] .sitePanel {
+  height: 68%;
+}
+
+/* ---- A phone on its side: the bar goes beside the map, and the site
+   sheet covers the right-hand side ---- */
+@media (orientation: landscape) {
+  .isPhone .view[data-view="map"] .mapColumn {
+    flex-direction: row;
+  }
+
+  .isPhone .mapStage {
+    min-width: 0;
+  }
+
+  .isPhone .phoneBar {
+    width: 230px;
+    overflow-y: auto;
+    border-top: 0;
+    border-inline-start: 1px solid var(--border);
+  }
+
+  .isPhone .phoneKeyList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .isPhone .view[data-view="map"] .sitePanel {
+    left: auto;
+    width: 60%;
+    height: 100%;
+    border-top: 0;
+    border-inline-start: 1px solid var(--border);
+  }
+}
+
+/* ---- Groups: key results and the map button are phone-only ---- */
+.groupResults,
+.groupMapButton {
+  display: none;
+}
+
+/* Less padding round the text pages. */
+.isPhone .viewInner {
+  padding: var(--space-4);
+}
+
+.isPhone [data-hint] {
+  display: none;
+}
+
+/* The cards: a short list. */
+.isPhone .groupGrid {
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-flow: row;
+  grid-auto-rows: auto;
+  gap: var(--space-2);
+}
+
+.isPhone [data-grid] .groupCard {
+  min-height: 56px;
+}
+
+/* With a group picked, its page takes over from the list. */
+.isPhone .hasGroup > h2,
+.isPhone .hasGroup > .summaryIntro,
+.isPhone .hasGroup > [data-grid] {
+  display: none;
+}
+
+.isPhone .hasGroup .groupDetail {
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* "Back to all groups" first, as it's the way back to the list. */
+.isPhone .groupDetailHead {
+  flex-direction: column-reverse;
+  align-items: stretch;
+}
+
+.isPhone .groupDetailButtons {
+  flex-direction: row-reverse;
+  justify-content: space-between;
+}
+
+.isPhone .groupResults {
+  display: block;
+  margin-bottom: var(--space-4);
+}
+
+.isPhone .resultsHeading {
+  margin: 0;
+  font-size: 16px;
+}
+
+.isPhone .resultsNote {
+  margin: 2px 0 var(--space-3);
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.isPhone .resultCard {
+  margin-bottom: var(--space-3);
+  padding: var(--space-3);
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.isPhone .resultCard h5 {
+  margin: 0 0 var(--space-2);
+  font-size: 15px;
+}
+
+.isPhone .resultCard h5 small {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.isPhone .resultBar {
+  display: flex;
+  gap: 2px;
+  height: 10px;
+  margin-bottom: var(--space-2);
+  overflow: hidden;
+  border-radius: 5px;
+}
+
+.isPhone .resultBands {
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.isPhone .resultBands li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 3px 0;
+  font-size: 13px;
+}
+
+.isPhone .resultBandLabel {
+  flex: 1;
+}
+
+.isPhone .resultBandCount {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.isPhone .resultHighest {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  color: var(--text-primary);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.isPhone .resultHighestLabel {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.isPhone .resultHighestValue {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.isPhone .resultHighestSite {
+  color: var(--text-secondary);
+}
+
+.isPhone .resultHighestGo {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* A smaller picture of where the sites are, with the way to the real map. */
+.isPhone .groupMapPanel .groupMap {
+  height: 240px;
+}
+
+.isPhone .groupMapButton {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: var(--space-2);
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+}
+
+.isPhone .groupBody {
+  gap: var(--space-3);
+}
+
+.isPhone .profile {
+  gap: var(--space-3);
+  margin: 0 0 var(--space-4);
+}
+
+.isPhone .profileFold {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0 var(--space-3);
+}
+
+.isPhone .profileFold summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.isPhone .profileFold summary::after {
+  content: "+";
+  font-size: 20px;
+  color: var(--accent);
+}
+
+.isPhone .profileFold[open] summary::after {
+  content: "\2212";
+}
+
+/* ---- Catchments: a list, then one catchment's page ---- */
+.isPhone .phoneBack {
+  margin-bottom: var(--space-3);
+}
+
+.isPhone .phoneCatchmentTitle {
+  margin: 0 0 var(--space-2);
+  font-size: 22px;
+}
+
+.isPhone .compare {
+  margin-bottom: var(--space-4);
+}
+
+.isPhone .compare > h3 {
+  font-size: 16px;
+}
+
+.isPhone .compareGrid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.isPhone .compareCard {
+  padding: var(--space-3);
+}
+
+/* Every reading as a dot is too small to read at this width. */
+.isPhone .compare .readingsStrip {
+  display: none;
+}
+
+.isPhone .metalsFold .summaryMetals {
+  border-top: 0;
+  padding-top: 0;
+  padding-bottom: var(--space-3);
+}
+
+/* The fold's own title already says what it is. */
+.isPhone .metalsFold .summaryBarTitle:not(:has(.summaryDraftTag)) {
+  display: none;
+}
+
+.isPhone .phoneMapButton {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: var(--space-4);
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+}
+
+/* Some site descriptions are a paragraph long, which in capitals is hard
+   going on a narrow screen. */
+.isPhone .compareLabel {
+  text-transform: none;
+  font-size: 13px;
+}
+
+/* ---- Tap targets: at least 44px ---- */
+.isPhone .viewTabs calcite-tab-title {
+  min-height: 44px;
+}
+
+.isPhone #themeToggle,
+.isPhone .view[data-view="map"] .basemapAction {
+  width: 44px;
+  height: 44px;
+}
+
+/* The home button's own button is out of reach of these styles, so the
+   whole control is scaled up: 32px to 44px. */
+.isPhone .view[data-view="map"] arcgis-home {
+  transform: scale(1.375);
+  transform-origin: top left;
+}
+
+.isPhone #photoPrev,
+.isPhone #photoNext,
+.isPhone .groupDetailButtons calcite-button,
+.isPhone .socialLink,
+.isPhone .platePhotoButton {
+  min-height: 44px;
+}
+
+/* ---- A phone on its side has little height: the title header goes (turn
+   the phone upright for the title and theme button), leaving the tabs ---- */
+@media (orientation: landscape) {
+  .isPhone calcite-navigation {
+    display: none;
+  }
+}
