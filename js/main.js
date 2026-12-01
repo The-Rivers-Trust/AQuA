@@ -10,7 +10,6 @@
 // entry in TAB_INITS below.
 // =====================================================================
 
-import "./arcgis-setup.js"; // the Esri API key, before anything uses a map
 import { isPhone, onPhoneChange } from "./phone.js";
 import { initTheme } from "./theme.js";
 import { initFilters } from "./filters.js";

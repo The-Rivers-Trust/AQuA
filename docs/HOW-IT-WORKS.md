@@ -15,7 +15,7 @@ Visitor's browser
  |-- GitHub Pages ........ the dashboard's own files (HTML, CSS, JS, JSON data files)
  |-- js.arcgis.com ....... the ArcGIS Maps SDK and Calcite UI components (Esri's CDN)
  |-- ArcGIS Online ....... the AQuA data and other map layers (feature services)
- |-- basemapstyles-api ... Esri's background maps (needs the API key, see section 5)
+ |-- Esri basemap services . the background maps (no API key, see section 5)
  '-- UKCEH ............... the Land Cover Map (WMS service)
 ```
 
@@ -37,8 +37,7 @@ Versions are pinned in `index.html` (`js.arcgis.com/5.1/` and `calcite-component
 index.html          page structure: header, filters, tab bar, one section per tab
 css/                theme.css (colours/spacing), layout.css (everything else), popup.css, tour.css
 js/main.js          start-up (see section 4)
-js/config.js        all "data rather than behaviour": service URLs, field names, map settings, API key
-js/arcgis-setup.js  gives the SDK the Esri API key
+js/config.js        all "data rather than behaviour": service URLs, field names, map settings
 js/filters.js       the header filters (season, group, catchment, river), shared by every tab
 js/theme.js         dark/light theme
 js/deep-link.js     ?group=<slug> web addresses
@@ -57,7 +56,7 @@ The README's project layout lists every file with a one-line description.
 ## 4. How it starts and how tabs work
 
 1. `index.html` loads the Esri SDK and styles from the CDN, then `js/main.js`.
-2. `main.js` first imports `arcgis-setup.js` (sets the API key), then sets up the theme, keyboard shortcuts, tab switching and the **header filters**.
+2. `main.js` sets up the theme, keyboard shortcuts, tab switching and the **header filters**.
 3. Only the first tab (Citizen Science Map) starts immediately. Every other tab is initialised **the first time it is opened**, so a map nobody looks at is never loaded. This is the `TAB_INITS` table in `main.js`.
 4. The header filters are set up first and every tab subscribes to them with `onFilterChange`. Picking a group, catchment or river in the header changes every tab at once; picking a group on the Groups tab, or a catchment card on the Catchment Explorer, simply sets the same filter.
 
@@ -92,43 +91,13 @@ Phones get a cut-down version for checking key results quickly. `js/phone.js` de
 - **Map layers, legend and basemap** open as panels over the map from the buttons at the top right (`js/map/tool-panels.js`); the same switches apply on every map (`js/map/layers-panel.js`).
 - **The river flow animation** is a custom WebGL layer (`js/map/river-network.js`), adapted from the NRS dashboard. It exists only for the flat map.
 
-## 5. The Esri API key: what it is and why it is needed
+## 5. Basemaps
 
-### Why it is needed
+The background maps are Esri's basemaps, named by their older ids (`gray-vector`, `dark-gray-vector`, `streets-vector`, `topo-vector`, `terrain`, `osm`, `satellite`, `hybrid`). They load **without an API key**.
 
-The data layers (sites, river network and so on) are public feature services and need no key. The **background maps** (light gray, dark gray, streets, topographic, terrain, outdoor, imagery) are different: they are Esri's own paid-for service, and Esri expects an app that uses its current basemap styles to identify itself with an **API key**. The key tells Esri which account the usage belongs to, so Esri can apply that account's terms and its free monthly allowance.
-
-Before the key was added, the dashboard used Esri's older basemap names, which happened to work without one. Esri does not document that as a supported route, so it could have stopped working without notice. Using the key puts the dashboard on the documented, supported route.
-
-### Where it lives
-
-- The key is `ESRI_API_KEY` in `js/config.js`.
-- `js/arcgis-setup.js` hands it to the SDK (`esriConfig.apiKey`). It is imported first in `main.js` so it is set before any map starts.
-- The basemaps themselves are listed in `MAP.basemaps` in `config.js`, as Esri style ids such as `arcgis/topographic`. `MAP.basemap` sets the light and dark defaults, and `MAP.darkBasemaps` lists the dark ones (the river flow trails are drawn white on these and dark on the others).
-
-### Why it is safe to have in a public repository
-
-The key is **not a secret and cannot be one**. Everything a web page uses is delivered to the visitor's browser, so anyone can read the key from the page whether or not the repository is public. What protects it is how it was created in the Trust's ArcGIS account:
-
-- **Referrer restriction.** It only works for requests from the web addresses listed on the key: the GitHub Pages site and the local test addresses. Another site using it is refused ("Token Invalid", error 498). This prevents casual copying, though it is not a lock against a determined person.
-- **Basemaps privilege only.** It cannot read or change private data, create content, or use paid services such as routing or geocoding.
-- **No item access.** It cannot open any private item in the account.
-- **Expiry.** It stops working on **17 November 2027**.
-
-Never put an account password or a client secret in this repository. This key is a different kind of thing and is designed to be public.
-
-### Cost
-
-Esri lists basemap tiles as free up to a monthly allowance (2 million tiles a month on ArcGIS Location Platform at the time of writing, then pay-as-you-go), which is far above what a dashboard of this size is likely to use. Check Esri's pricing page and the account's usage report from time to time. It is worth confirming with whoever manages the Trust's Esri account whether this key's usage counts against ArcGIS Online credits.
-
-### Looking after the key
-
-| Task | What to do |
-|---|---|
-| **Replace it before 17 November 2027** | In the ArcGIS account, open the credential, generate a new key (a credential can hold two, so add the new one first), copy it into `ESRI_API_KEY` in `js/config.js`, commit and push. Put a reminder in the calendar for early November 2027. |
-| **Add a web address** (new domain, or testing on another port) | Add it to the key's referrer list in the ArcGIS account. No code change. Entries are exact: `http://127.0.0.1:5500` and `http://localhost:8080` are different, and there must be no trailing slash. |
-| **Basemaps are blank or the page is slow** | Almost always the key is being rejected. Open the browser's developer tools (F12), look at the Network tab for a failing request to `basemapstyles-api.arcgis.com`, and check for "Token Invalid" / 498. Check the address you are on is on the referrer list, and that the key has not expired. |
-| **The key is abused or leaks somewhere it shouldn't** | Delete or regenerate it in the credential. Only the one line in `config.js` changes. |
+- The list is `MAP.basemaps` in `js/config.js`. `MAP.basemap` sets the light and dark defaults, and `MAP.darkBasemaps` lists the dark ones (the river flow trails are drawn white on these and dark on the others).
+- **The trade-off.** Esri's current route for basemaps is its basemap styles service, which needs an API key or a signed-in user. The older ids are not that route: Esri may stop updating or serving them, and it has not been confirmed that Esri's terms cover using them without an account. Check with whoever manages the Trust's Esri account.
+- **If basemaps stop loading,** open the browser's developer tools (F12), look in the Network tab for failing requests, and check Esri's announcements about these basemaps. Moving to the basemap styles service means creating an API key limited to basemaps and to the site's web addresses, setting `esriConfig.apiKey` before any map starts, and using style ids such as `arcgis/topographic`.
 
 ## 6. Data and content files
 
@@ -178,7 +147,7 @@ If anything here is uncertain, ask whoever manages the Trust's Esri account befo
 
 ## 9. Known limits
 
-- **The key expires** on 17 November 2027 and must be replaced (section 5).
+- **The basemaps use Esri's older ids** with no API key, which Esri may stop supporting (section 5).
 - **Not tested** on real phones or other browsers, in the light theme overall, or with screen readers.
 - **The tour is not shown on phones**, by design.
 - **The animated flow layer is 2D only.** A 3D view was considered and not built.

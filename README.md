@@ -27,8 +27,6 @@ js/
   phone.js            decides what counts as a phone and marks the page (html.isPhone). Phones get
                       three tabs, no header filters, a simpler map, and latest results first
   metrics.js          classify(metric, value) → band, using the thresholds
-  arcgis-setup.js     gives the ArcGIS SDK the Esri API key (ESRI_API_KEY in config.js; basemaps only,
-                      restricted to the site's addresses, expires 17 Nov 2027)
   deep-link.js        ?group=<slug> in the address opens the Groups tab on that group, and the
                       address follows the group filter (see "Organisation profiles")
   tour.js             the guided tour (the "?" button in the header, offered once on a first visit;

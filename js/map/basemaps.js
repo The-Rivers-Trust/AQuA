@@ -22,10 +22,8 @@ const maps = new Set();
 
 const themeDefault = () => MAP.basemap[getTheme()];
 
-// The style id ("arcgis/topographic") of the basemap a map is showing. A
-// basemap a map made from an id string has an automatic internal id
-// ("...-basemap-3"), which is not the style id, so read the style.
-export const shownBasemapId = (mapEl) => mapEl.map?.basemap?.style?.id ?? mapEl.map?.basemap?.id;
+// The id ("topo-vector") of the basemap a map is showing.
+export const shownBasemapId = (mapEl) => mapEl.map?.basemap?.id;
 
 // The basemap id every map should be showing right now.
 export const currentBasemapId = () => choice ?? themeDefault();
@@ -51,7 +49,7 @@ export async function setupBasemap(mapEl) {
   if (!gallery) return;
   gallery.source = new LocalBasemapsSource({
     basemaps: MAP.basemaps.map((id) => {
-      const basemap = new Basemap({ style: { id } }); // Esri basemap style, e.g. "arcgis/topographic"
+      const basemap = Basemap.fromId(id);
       basemap.id = id; // the gallery reports a pick by this id
       return basemap;
     }),
