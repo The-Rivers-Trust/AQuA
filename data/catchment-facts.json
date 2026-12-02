@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-11-05T09:34:04.988Z",
+  "generatedAt": "2026-12-02T16:00:08.858Z",
   "seasons": [
     "Summer26"
   ],
-  "thresholdsHash": "65dd0915663e9e5e",
+  "thresholdsHash": "9fdcebc4d6bf9f70",
   "thresholds": {
     "phosphate": {
       "unit": "mg/l",
@@ -31,14 +31,22 @@
       ]
     },
     "ecoli": {
-      "unit": "cfu",
+      "unit": "cfu/100 ml",
       "bands": [
         {
-          "band": "Good (under 10 cfu)",
-          "upTo": 9
+          "band": "Low (up to 100 cfu/100 ml)",
+          "upTo": 100
         },
         {
-          "band": "Bad (10 cfu or more)",
+          "band": "Moderate (101 to 1,000 cfu/100 ml)",
+          "upTo": 1000
+        },
+        {
+          "band": "High (1,001 to 10,000 cfu/100 ml)",
+          "upTo": 10000
+        },
+        {
+          "band": "Very high (over 10,000 cfu/100 ml)",
           "upTo": null
         }
       ]
@@ -194,22 +202,24 @@
             }
           },
           "ecoli": {
-            "unit": "cfu",
+            "unit": "cfu/100 ml",
             "readings": 4,
             "lowest": {
               "site": "DC02",
               "river": "River Derwent",
-              "value": 12
+              "value": 1200
             },
             "highest": {
               "site": "DC01",
               "river": "Thornton Beck",
-              "value": 47
+              "value": 4700
             },
-            "median": 18,
+            "median": 1800,
             "bands": {
-              "Good (under 10 cfu)": 0,
-              "Bad (10 cfu or more)": 4
+              "Low (up to 100 cfu/100 ml)": 0,
+              "Moderate (101 to 1,000 cfu/100 ml)": 0,
+              "High (1,001 to 10,000 cfu/100 ml)": 4,
+              "Very high (over 10,000 cfu/100 ml)": 0
             }
           },
           "volunteerNotes": [
@@ -396,7 +406,7 @@
             }
           },
           "ecoli": {
-            "unit": "cfu",
+            "unit": "cfu/100 ml",
             "readings": 20,
             "lowest": {
               "site": "FC04",
@@ -406,12 +416,14 @@
             "highest": {
               "site": "FC06",
               "river": "Howl Beck",
-              "value": 56
+              "value": 5600
             },
-            "median": 4,
+            "median": 400,
             "bands": {
-              "Good (under 10 cfu)": 16,
-              "Bad (10 cfu or more)": 4
+              "Low (up to 100 cfu/100 ml)": 4,
+              "Moderate (101 to 1,000 cfu/100 ml)": 12,
+              "High (1,001 to 10,000 cfu/100 ml)": 4,
+              "Very high (over 10,000 cfu/100 ml)": 0
             }
           },
           "volunteerNotes": [
@@ -595,7 +607,7 @@
             }
           },
           "ecoli": {
-            "unit": "cfu",
+            "unit": "cfu/100 ml",
             "readings": 7,
             "lowest": {
               "site": "GLC04",
@@ -605,12 +617,14 @@
             "highest": {
               "site": "GLC01",
               "river": "Gledhow Beck",
-              "value": 128
+              "value": 12800
             },
-            "median": 12,
+            "median": 1200,
             "bands": {
-              "Good (under 10 cfu)": 3,
-              "Bad (10 cfu or more)": 4
+              "Low (up to 100 cfu/100 ml)": 3,
+              "Moderate (101 to 1,000 cfu/100 ml)": 0,
+              "High (1,001 to 10,000 cfu/100 ml)": 3,
+              "Very high (over 10,000 cfu/100 ml)": 1
             }
           },
           "volunteerNotes": [
@@ -790,7 +804,7 @@
             }
           },
           "ecoli": {
-            "unit": "cfu",
+            "unit": "cfu/100 ml",
             "readings": 13,
             "lowest": {
               "site": "HC01",
@@ -800,12 +814,14 @@
             "highest": {
               "site": "HC13",
               "river": "River Holme",
-              "value": 712
+              "value": 71200
             },
-            "median": 14,
+            "median": 1400,
             "bands": {
-              "Good (under 10 cfu)": 4,
-              "Bad (10 cfu or more)": 9
+              "Low (up to 100 cfu/100 ml)": 1,
+              "Moderate (101 to 1,000 cfu/100 ml)": 3,
+              "High (1,001 to 10,000 cfu/100 ml)": 7,
+              "Very high (over 10,000 cfu/100 ml)": 2
             }
           },
           "volunteerNotes": [
@@ -990,22 +1006,24 @@
             }
           },
           "ecoli": {
-            "unit": "cfu",
+            "unit": "cfu/100 ml",
             "readings": 18,
             "lowest": {
               "site": "NC08",
               "river": "Cockhill Beck",
-              "value": 3
+              "value": 300
             },
             "highest": {
               "site": "NC16",
               "river": "Oak Beck",
-              "value": 256
+              "value": 25600
             },
-            "median": 11.5,
+            "median": 1150,
             "bands": {
-              "Good (under 10 cfu)": 5,
-              "Bad (10 cfu or more)": 13
+              "Low (up to 100 cfu/100 ml)": 0,
+              "Moderate (101 to 1,000 cfu/100 ml)": 7,
+              "High (1,001 to 10,000 cfu/100 ml)": 10,
+              "Very high (over 10,000 cfu/100 ml)": 1
             }
           },
           "volunteerNotes": [
@@ -1167,7 +1185,7 @@
             }
           },
           "ecoli": {
-            "unit": "cfu",
+            "unit": "cfu/100 ml",
             "readings": 4,
             "lowest": {
               "site": "OC01",
@@ -1177,12 +1195,14 @@
             "highest": {
               "site": "OC02",
               "river": "Ouse",
-              "value": 4
+              "value": 400
             },
-            "median": 3,
+            "median": 300,
             "bands": {
-              "Good (under 10 cfu)": 4,
-              "Bad (10 cfu or more)": 0
+              "Low (up to 100 cfu/100 ml)": 1,
+              "Moderate (101 to 1,000 cfu/100 ml)": 3,
+              "High (1,001 to 10,000 cfu/100 ml)": 0,
+              "Very high (over 10,000 cfu/100 ml)": 0
             }
           },
           "volunteerNotes": []
@@ -1342,22 +1362,24 @@
             }
           },
           "ecoli": {
-            "unit": "cfu",
+            "unit": "cfu/100 ml",
             "readings": 7,
             "lowest": {
               "site": "RC05",
               "river": "Costa Beck",
-              "value": 2
+              "value": 200
             },
             "highest": {
               "site": "RC04",
               "river": "River Seven",
-              "value": 177
+              "value": 17700
             },
-            "median": 19,
+            "median": 1900,
             "bands": {
-              "Good (under 10 cfu)": 2,
-              "Bad (10 cfu or more)": 5
+              "Low (up to 100 cfu/100 ml)": 0,
+              "Moderate (101 to 1,000 cfu/100 ml)": 2,
+              "High (1,001 to 10,000 cfu/100 ml)": 4,
+              "Very high (over 10,000 cfu/100 ml)": 1
             }
           },
           "volunteerNotes": [
@@ -1542,7 +1564,7 @@
             }
           },
           "ecoli": {
-            "unit": "cfu",
+            "unit": "cfu/100 ml",
             "readings": 10,
             "lowest": {
               "site": "WLC04",
@@ -1552,12 +1574,14 @@
             "highest": {
               "site": "WLC08",
               "river": "Waterloo Lake",
-              "value": 24
+              "value": 2400
             },
-            "median": 7.5,
+            "median": 750,
             "bands": {
-              "Good (under 10 cfu)": 7,
-              "Bad (10 cfu or more)": 3
+              "Low (up to 100 cfu/100 ml)": 4,
+              "Moderate (101 to 1,000 cfu/100 ml)": 3,
+              "High (1,001 to 10,000 cfu/100 ml)": 3,
+              "Very high (over 10,000 cfu/100 ml)": 0
             }
           },
           "volunteerNotes": [
@@ -1743,7 +1767,7 @@
             }
           },
           "ecoli": {
-            "unit": "cfu",
+            "unit": "cfu/100 ml",
             "readings": 21,
             "lowest": {
               "site": "WC20",
@@ -1753,12 +1777,14 @@
             "highest": {
               "site": "WC11",
               "river": "River Wharfe",
-              "value": 96
+              "value": 9600
             },
-            "median": 22,
+            "median": 2200,
             "bands": {
-              "Good (under 10 cfu)": 4,
-              "Bad (10 cfu or more)": 17
+              "Low (up to 100 cfu/100 ml)": 2,
+              "Moderate (101 to 1,000 cfu/100 ml)": 3,
+              "High (1,001 to 10,000 cfu/100 ml)": 16,
+              "Very high (over 10,000 cfu/100 ml)": 0
             }
           },
           "volunteerNotes": []

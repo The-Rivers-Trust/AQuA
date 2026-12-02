@@ -19,7 +19,7 @@ const COLUMNS = [
   { field: "Catchment", label: "Catchment", type: "text" },
   { field: "case_study_group", label: "Group", type: "text" },
   { field: "phosphate_ppm", label: `Phosphate (${METRICS.phosphate.unit})`, type: "metric", metric: "phosphate" },
-  { field: "ecoli_cfu", label: `E. coli (${METRICS.ecoli.unit})`, type: "metric", metric: "ecoli" },
+  { field: "ecoli_per_100ml", label: `E. coli (${METRICS.ecoli.unit})`, type: "metric", metric: "ecoli" },
 ];
 
 // Lowest reading first (cleanest at the top) until a column is clicked.

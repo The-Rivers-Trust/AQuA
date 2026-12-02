@@ -267,7 +267,7 @@ function metalsHtml(m) {
 
 // Band names shortened so each legend fits on one line (the bar's
 // accessible label keeps the full names).
-const shortBand = (label) => label.replace("Slightly Elevated", "S. Elevated").replace(" cfu", "");
+const shortBand = (label) => label.replace("Slightly Elevated", "S. Elevated").replace(/ \(.*\)$/, "");
 
 // A reading's bands as one stacked bar (coloured exactly as on the maps)
 // with a count for each band underneath, so it doesn't rely on colour.
@@ -286,7 +286,7 @@ function bandBar(metricKey, facts) {
     .filter((p) => p.count)
     .map((p) => `<li><span class="legendSwatch" style="background:${p.band.color}" aria-hidden="true"></span>${escapeHtml(shortBand(p.band.label))} <strong>${p.count}</strong></li>`)
     .join("");
-  const label = parts.filter((p) => p.count).map((p) => `${p.count} ${p.band.label}`).join(", ");
+  const label = parts.filter((p) => p.count).map((p) => `${p.count} ${shortBand(p.band.label)}`).join(", ");
   return `
     <div class="summaryBar">
       <div class="summaryBarTitle">${escapeHtml(metric.label)} <span class="muted">${total} ${total === 1 ? "reading" : "readings"}</span></div>

@@ -86,7 +86,7 @@ Phones get a cut-down version for checking key results quickly. `js/phone.js` de
 
 ### Shared pieces worth knowing
 
-- **Thresholds** (what counts as "Low" or "High" phosphate and "Good" or "Bad" E. coli) are in `data/thresholds.json`, loaded and checked by `js/thresholds.js`. If the file has a mistake the dashboard shows a red message instead of starting.
+- **Thresholds** (what counts as "Low" or "High" phosphate and "Low" to "Very high" E. coli) are in `data/thresholds.json`, loaded and checked by `js/thresholds.js`. If the file has a mistake the dashboard shows a red message instead of starting.
 - **One basemap choice** is shared by every map (`js/map/basemaps.js`). It follows the dark/light theme until someone picks one.
 - **Map layers, legend and basemap** open as panels over the map from the buttons at the top right (`js/map/tool-panels.js`); the same switches apply on every map (`js/map/layers-panel.js`).
 - **The river flow animation** is a custom WebGL layer (`js/map/river-network.js`), adapted from the NRS dashboard. It exists only for the flat map.

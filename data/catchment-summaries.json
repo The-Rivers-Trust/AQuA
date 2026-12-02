@@ -3,7 +3,7 @@
     {
       "catchment": "Derwent",
       "season": "Summer26",
-      "summary": "In summer 2026 volunteers surveyed all 4 sites in the Derwent catchment. Phosphate was in the \"slightly elevated\" band at every site, from 0.13 mg/l on Thornton Beck to 0.22 mg/l on the River Derwent. E. coli was at or above the 10 cfu threshold at all four sites, from 12 cfu on the River Derwent to 47 cfu on Thornton Beck. Volunteers noted things such as livestock and built-up areas near some sites.",
+      "summary": "In summer 2026 volunteers surveyed all 4 sites in the Derwent catchment. Phosphate was in the \"slightly elevated\" band at every site, from 0.13 mg/l on Thornton Beck to 0.22 mg/l on the River Derwent. E. coli was in the \"high\" band (1,001 to 10,000) at all four sites, from 1,200 on the River Derwent to 4,700 on Thornton Beck. Volunteers noted things such as livestock and built-up areas near some sites.",
       "facts": {
         "sitesInCatchment": 4,
         "sitesSurveyed": 4,
@@ -30,26 +30,28 @@
           }
         },
         "ecoli": {
-          "unit": "cfu",
+          "unit": "cfu/100 ml",
           "readings": 4,
           "lowest": {
             "site": "DC02",
             "river": "River Derwent",
-            "value": 12
+            "value": 1200
           },
           "highest": {
             "site": "DC01",
             "river": "Thornton Beck",
-            "value": 47
+            "value": 4700
           },
-          "median": 18,
+          "median": 1800,
           "bands": {
-            "Good (under 10 cfu)": 0,
-            "Bad (10 cfu or more)": 4
+            "Low (up to 100 cfu/100 ml)": 0,
+            "Moderate (101 to 1,000 cfu/100 ml)": 0,
+            "High (1,001 to 10,000 cfu/100 ml)": 4,
+            "Very high (over 10,000 cfu/100 ml)": 0
           }
         }
       },
-      "factsHash": "3d2437cc92bf9f97",
+      "factsHash": "fdc25bcc434f57dd",
       "generatedAt": "2026-11-03T15:53:09.879Z",
       "approved": true,
       "reviewedAt": "2026-11-03",
@@ -104,12 +106,12 @@
         "reviewedAt": "2026-11-03",
         "reviewedBy": "Alfie Kelly"
       },
-      "thresholdsHash": "65dd0915663e9e5e"
+      "thresholdsHash": "9fdcebc4d6bf9f70"
     },
     {
       "catchment": "Foss",
       "season": "Summer26",
-      "summary": "In summer 2026 volunteers surveyed all 20 sites in the Foss catchment. Phosphate was the main concern: 13 of the 19 readings were in the \"very high\" band, the typical (median) reading was 1.35 mg/l, and the highest was 2.5 mg/l on South Beck. Only the River Foss site FC01, at 0.1 mg/l, was in the \"low\" band. E. coli looked better, with 16 of 20 sites under the 10 cfu threshold, though four were at or above it, up to 56 cfu on Howl Beck. Volunteers noted duckweed, litter and urban drainage near some sites.",
+      "summary": "In summer 2026 volunteers surveyed all 20 sites in the Foss catchment. Phosphate was the main concern: 13 of the 19 readings were in the \"very high\" band, the typical (median) reading was 1.35 mg/l, and the highest was 2.5 mg/l on South Beck. Only the River Foss site FC01, at 0.1 mg/l, was in the \"low\" band. E. coli looked better, with 16 of 20 sites in the \"low\" or \"moderate\" bands (up to 1,000), though four were in the \"high\" band (1,001 to 10,000), up to 5,600 on Howl Beck. Volunteers noted duckweed, litter and urban drainage near some sites.",
       "facts": {
         "sitesInCatchment": 20,
         "sitesSurveyed": 20,
@@ -136,7 +138,7 @@
           }
         },
         "ecoli": {
-          "unit": "cfu",
+          "unit": "cfu/100 ml",
           "readings": 20,
           "lowest": {
             "site": "FC04",
@@ -146,16 +148,18 @@
           "highest": {
             "site": "FC06",
             "river": "Howl Beck",
-            "value": 56
+            "value": 5600
           },
-          "median": 4,
+          "median": 400,
           "bands": {
-            "Good (under 10 cfu)": 16,
-            "Bad (10 cfu or more)": 4
+            "Low (up to 100 cfu/100 ml)": 4,
+            "Moderate (101 to 1,000 cfu/100 ml)": 12,
+            "High (1,001 to 10,000 cfu/100 ml)": 4,
+            "Very high (over 10,000 cfu/100 ml)": 0
           }
         }
       },
-      "factsHash": "a6cb0843d2db0b6c",
+      "factsHash": "e6331ee87ce42e39",
       "generatedAt": "2026-11-03T15:53:09.880Z",
       "approved": true,
       "reviewedAt": "2026-11-03",
@@ -210,12 +214,12 @@
         "reviewedAt": "2026-11-03",
         "reviewedBy": "Alfie Kelly"
       },
-      "thresholdsHash": "65dd0915663e9e5e"
+      "thresholdsHash": "9fdcebc4d6bf9f70"
     },
     {
       "catchment": "Gledhow Lake",
       "season": "Summer26",
-      "summary": "In summer 2026 volunteers surveyed 7 of the 9 sites in the Gledhow Lake catchment, and the results were mixed. Phosphate ranged from 0.05 mg/l to 2.11 mg/l, both on Gledhow Beck, with a median of 0.43 mg/l and two sites in the \"very high\" band. For E. coli, three sites were under the 10 cfu threshold and four were at or above it, the highest being 128 cfu. Volunteers noted urban and residential drainage near some sites.",
+      "summary": "In summer 2026 volunteers surveyed 7 of the 9 sites in the Gledhow Lake catchment, and the results were mixed. Phosphate ranged from 0.05 mg/l to 2.11 mg/l, both on Gledhow Beck, with a median of 0.43 mg/l and two sites in the \"very high\" band. For E. coli, three sites were in the \"low\" band (up to 100), three in the \"high\" band (1,001 to 10,000) and one in the \"very high\" band (over 10,000), the highest being 12,800. Volunteers noted urban and residential drainage near some sites.",
       "facts": {
         "sitesInCatchment": 9,
         "sitesSurveyed": 7,
@@ -242,7 +246,7 @@
           }
         },
         "ecoli": {
-          "unit": "cfu",
+          "unit": "cfu/100 ml",
           "readings": 7,
           "lowest": {
             "site": "GLC04",
@@ -252,16 +256,18 @@
           "highest": {
             "site": "GLC01",
             "river": "Gledhow Beck",
-            "value": 128
+            "value": 12800
           },
-          "median": 12,
+          "median": 1200,
           "bands": {
-            "Good (under 10 cfu)": 3,
-            "Bad (10 cfu or more)": 4
+            "Low (up to 100 cfu/100 ml)": 3,
+            "Moderate (101 to 1,000 cfu/100 ml)": 0,
+            "High (1,001 to 10,000 cfu/100 ml)": 3,
+            "Very high (over 10,000 cfu/100 ml)": 1
           }
         }
       },
-      "factsHash": "4ea9873e9faa10e2",
+      "factsHash": "b8a4c7fb22bfbb54",
       "generatedAt": "2026-11-03T15:53:09.880Z",
       "approved": true,
       "reviewedAt": "2026-11-03",
@@ -316,12 +322,12 @@
         "reviewedAt": "2026-11-03",
         "reviewedBy": "Alfie Kelly"
       },
-      "thresholdsHash": "65dd0915663e9e5e"
+      "thresholdsHash": "9fdcebc4d6bf9f70"
     },
     {
       "catchment": "Holme",
       "season": "Summer26",
-      "summary": "In summer 2026 volunteers surveyed all 13 sites in the Holme catchment, with phosphate readings at 10 of them. Phosphate was mostly low: six readings were in the \"low\" band and the highest was 0.62 mg/l on Hall Dike. E. coli was more of a concern, with 9 of 13 sites at or above the 10 cfu threshold and a high of 712 cfu on the River Holme, while the Fox Clough site read 0 for E. coli and was low for phosphate. Volunteers noted a range of possible sources of pollution near some sites.",
+      "summary": "In summer 2026 volunteers surveyed all 13 sites in the Holme catchment, with phosphate readings at 10 of them. Phosphate was mostly low: six readings were in the \"low\" band and the highest was 0.62 mg/l on Hall Dike. E. coli was more of a concern, with 9 of 13 sites in the \"high\" or \"very high\" bands (over 1,000) and a high of 71,200 on the River Holme, while the Fox Clough site read 0 for E. coli and was low for phosphate. Volunteers noted a range of possible sources of pollution near some sites.",
       "facts": {
         "sitesInCatchment": 13,
         "sitesSurveyed": 13,
@@ -348,7 +354,7 @@
           }
         },
         "ecoli": {
-          "unit": "cfu",
+          "unit": "cfu/100 ml",
           "readings": 13,
           "lowest": {
             "site": "HC01",
@@ -358,16 +364,18 @@
           "highest": {
             "site": "HC13",
             "river": "River Holme",
-            "value": 712
+            "value": 71200
           },
-          "median": 14,
+          "median": 1400,
           "bands": {
-            "Good (under 10 cfu)": 4,
-            "Bad (10 cfu or more)": 9
+            "Low (up to 100 cfu/100 ml)": 1,
+            "Moderate (101 to 1,000 cfu/100 ml)": 3,
+            "High (1,001 to 10,000 cfu/100 ml)": 7,
+            "Very high (over 10,000 cfu/100 ml)": 2
           }
         }
       },
-      "factsHash": "4f769b89101989fe",
+      "factsHash": "53d843417b301857",
       "generatedAt": "2026-11-03T15:53:09.880Z",
       "approved": true,
       "reviewedAt": "2026-11-03",
@@ -422,12 +430,12 @@
         "reviewedAt": "2026-11-03",
         "reviewedBy": "Alfie Kelly"
       },
-      "thresholdsHash": "65dd0915663e9e5e"
+      "thresholdsHash": "9fdcebc4d6bf9f70"
     },
     {
       "catchment": "Nidd",
       "season": "Summer26",
-      "summary": "In summer 2026 volunteers surveyed all 18 sites in the Nidd catchment, with phosphate readings at 15 of them. Phosphate stayed fairly low: no reading was in the \"high\" or \"very high\" bands, and the median was 0.18 mg/l, from 0 on the River Nidd to 0.58 mg/l on Cockhill Beck. E. coli was higher, with 13 of 18 sites at or above the 10 cfu threshold, up to 256 cfu on Oak Beck, while 5 sites were under it. A volunteer noted a small patch of foam at one site.",
+      "summary": "In summer 2026 volunteers surveyed all 18 sites in the Nidd catchment, with phosphate readings at 15 of them. Phosphate stayed fairly low: no reading was in the \"high\" or \"very high\" bands, and the median was 0.18 mg/l, from 0 on the River Nidd to 0.58 mg/l on Cockhill Beck. E. coli was higher, with 11 of 18 sites in the \"high\" or \"very high\" bands (over 1,000), up to 25,600 on Oak Beck, while 7 sites were in the \"moderate\" band (101 to 1,000). A volunteer noted a small patch of foam at one site.",
       "facts": {
         "sitesInCatchment": 18,
         "sitesSurveyed": 18,
@@ -454,26 +462,28 @@
           }
         },
         "ecoli": {
-          "unit": "cfu",
+          "unit": "cfu/100 ml",
           "readings": 18,
           "lowest": {
             "site": "NC08",
             "river": "Cockhill Beck",
-            "value": 3
+            "value": 300
           },
           "highest": {
             "site": "NC16",
             "river": "Oak Beck",
-            "value": 256
+            "value": 25600
           },
-          "median": 11.5,
+          "median": 1150,
           "bands": {
-            "Good (under 10 cfu)": 5,
-            "Bad (10 cfu or more)": 13
+            "Low (up to 100 cfu/100 ml)": 0,
+            "Moderate (101 to 1,000 cfu/100 ml)": 7,
+            "High (1,001 to 10,000 cfu/100 ml)": 10,
+            "Very high (over 10,000 cfu/100 ml)": 1
           }
         }
       },
-      "factsHash": "41890e60e0ac4e94",
+      "factsHash": "931b7ace1e9914e7",
       "generatedAt": "2026-11-03T15:53:09.880Z",
       "approved": true,
       "reviewedAt": "2026-11-03",
@@ -528,12 +538,12 @@
         "reviewedAt": "2026-11-03",
         "reviewedBy": "Alfie Kelly"
       },
-      "thresholdsHash": "65dd0915663e9e5e"
+      "thresholdsHash": "9fdcebc4d6bf9f70"
     },
     {
       "catchment": "Ouse",
       "season": "Summer26",
-      "summary": "In summer 2026 volunteers surveyed all 4 sites in the Ouse catchment. Phosphate readings were all in the \"elevated\" band, between 0.4 and 0.5 mg/l. The E. coli news was good: all four sites were under the 10 cfu threshold, with readings from 0 to 4 cfu. Volunteers did not record any possible sources of pollution at these sites. With only four sites surveyed, this is a small picture of a large river.",
+      "summary": "In summer 2026 volunteers surveyed all 4 sites in the Ouse catchment. Phosphate readings were all in the \"elevated\" band, between 0.4 and 0.5 mg/l. E. coli was less of a concern: one site was in the \"low\" band (up to 100) and three in the \"moderate\" band (101 to 1,000), with readings from 0 to 400. Volunteers did not record any possible sources of pollution at these sites. With only four sites surveyed, this is a small picture of a large river.",
       "facts": {
         "sitesInCatchment": 4,
         "sitesSurveyed": 4,
@@ -560,7 +570,7 @@
           }
         },
         "ecoli": {
-          "unit": "cfu",
+          "unit": "cfu/100 ml",
           "readings": 4,
           "lowest": {
             "site": "OC01",
@@ -570,16 +580,18 @@
           "highest": {
             "site": "OC02",
             "river": "Ouse",
-            "value": 4
+            "value": 400
           },
-          "median": 3,
+          "median": 300,
           "bands": {
-            "Good (under 10 cfu)": 4,
-            "Bad (10 cfu or more)": 0
+            "Low (up to 100 cfu/100 ml)": 1,
+            "Moderate (101 to 1,000 cfu/100 ml)": 3,
+            "High (1,001 to 10,000 cfu/100 ml)": 0,
+            "Very high (over 10,000 cfu/100 ml)": 0
           }
         }
       },
-      "factsHash": "9e687b9062a174a2",
+      "factsHash": "7975cf88e67ba6f5",
       "generatedAt": "2026-11-03T15:53:09.880Z",
       "approved": true,
       "reviewedAt": "2026-11-03",
@@ -634,12 +646,12 @@
         "reviewedAt": "2026-11-03",
         "reviewedBy": "Alfie Kelly"
       },
-      "thresholdsHash": "65dd0915663e9e5e"
+      "thresholdsHash": "9fdcebc4d6bf9f70"
     },
     {
       "catchment": "Rye",
       "season": "Summer26",
-      "summary": "In summer 2026 volunteers surveyed all 7 sites in the Rye catchment. Phosphate was low or slightly elevated at five sites, with a median of 0.15 mg/l, though the River Rye site RC01 reached 0.82 mg/l, in the \"high\" band. E. coli was at or above the 10 cfu threshold at five of the seven sites, up to 177 cfu on the River Seven, while Costa Beck read just 2 cfu. Volunteers noted nearby roads and farmland and, at one site, an object in the river.",
+      "summary": "In summer 2026 volunteers surveyed all 7 sites in the Rye catchment. Phosphate was low or slightly elevated at five sites, with a median of 0.15 mg/l, though the River Rye site RC01 reached 0.82 mg/l, in the \"high\" band. E. coli was in the \"high\" or \"very high\" bands (over 1,000) at five of the seven sites, up to 17,700 on the River Seven, while Costa Beck read just 200. Volunteers noted nearby roads and farmland and, at one site, an object in the river.",
       "facts": {
         "sitesInCatchment": 7,
         "sitesSurveyed": 7,
@@ -666,26 +678,28 @@
           }
         },
         "ecoli": {
-          "unit": "cfu",
+          "unit": "cfu/100 ml",
           "readings": 7,
           "lowest": {
             "site": "RC05",
             "river": "Costa Beck",
-            "value": 2
+            "value": 200
           },
           "highest": {
             "site": "RC04",
             "river": "River Seven",
-            "value": 177
+            "value": 17700
           },
-          "median": 19,
+          "median": 1900,
           "bands": {
-            "Good (under 10 cfu)": 2,
-            "Bad (10 cfu or more)": 5
+            "Low (up to 100 cfu/100 ml)": 0,
+            "Moderate (101 to 1,000 cfu/100 ml)": 2,
+            "High (1,001 to 10,000 cfu/100 ml)": 4,
+            "Very high (over 10,000 cfu/100 ml)": 1
           }
         }
       },
-      "factsHash": "1db90ac6e64b59d6",
+      "factsHash": "e1610b30d66158c4",
       "generatedAt": "2026-11-03T15:53:09.880Z",
       "approved": true,
       "reviewedAt": "2026-11-03",
@@ -740,12 +754,12 @@
         "reviewedAt": "2026-11-03",
         "reviewedBy": "Alfie Kelly"
       },
-      "thresholdsHash": "65dd0915663e9e5e"
+      "thresholdsHash": "9fdcebc4d6bf9f70"
     },
     {
       "catchment": "Waterloo Lake",
       "season": "Summer26",
-      "summary": "In summer 2026 volunteers surveyed all 10 sites in the Waterloo Lake catchment, with phosphate readings at 9. Five readings were in the \"low\" band, including 0 on Ram Wood Beck, but two were \"very high\", up to 1.08 mg/l in Roundhay Park upper lake. E. coli was under the 10 cfu threshold at 7 of 10 sites; the highest reading, 24 cfu, was at Waterloo Lake itself. Volunteers noted water birds, swans, litter and residential drainage near some sites.",
+      "summary": "In summer 2026 volunteers surveyed all 10 sites in the Waterloo Lake catchment, with phosphate readings at 9. Five readings were in the \"low\" band, including 0 on Ram Wood Beck, but two were \"very high\", up to 1.08 mg/l in Roundhay Park upper lake. E. coli was in the \"low\" or \"moderate\" bands (up to 1,000) at 7 of 10 sites; the highest reading, 2,400, was at Waterloo Lake itself. Volunteers noted water birds, swans, litter and residential drainage near some sites.",
       "facts": {
         "sitesInCatchment": 10,
         "sitesSurveyed": 10,
@@ -772,7 +786,7 @@
           }
         },
         "ecoli": {
-          "unit": "cfu",
+          "unit": "cfu/100 ml",
           "readings": 10,
           "lowest": {
             "site": "WLC04",
@@ -782,16 +796,18 @@
           "highest": {
             "site": "WLC08",
             "river": "Waterloo Lake",
-            "value": 24
+            "value": 2400
           },
-          "median": 7.5,
+          "median": 750,
           "bands": {
-            "Good (under 10 cfu)": 7,
-            "Bad (10 cfu or more)": 3
+            "Low (up to 100 cfu/100 ml)": 4,
+            "Moderate (101 to 1,000 cfu/100 ml)": 3,
+            "High (1,001 to 10,000 cfu/100 ml)": 3,
+            "Very high (over 10,000 cfu/100 ml)": 0
           }
         }
       },
-      "factsHash": "f9df9b750f75ff91",
+      "factsHash": "462b510dedfcdb83",
       "generatedAt": "2026-11-03T15:53:09.880Z",
       "approved": true,
       "reviewedAt": "2026-11-03",
@@ -846,12 +862,12 @@
         "reviewedAt": "2026-11-03",
         "reviewedBy": "Alfie Kelly"
       },
-      "thresholdsHash": "65dd0915663e9e5e"
+      "thresholdsHash": "9fdcebc4d6bf9f70"
     },
     {
       "catchment": "Wharfe",
       "season": "Summer26",
-      "summary": "In summer 2026 volunteers surveyed all 21 sites in the Wharfe catchment. Phosphate was low at most of them: 13 sites were in the \"low\" band, the median was 0.08 mg/l, and only one site, on the River Wharfe, was \"elevated\" at 0.63 mg/l. E. coli was more varied, with 17 of 21 sites at or above the 10 cfu threshold, up to 96 cfu on the River Wharfe, while 4 sites were under it, including readings of 0. Volunteers did not record any possible sources of pollution.",
+      "summary": "In summer 2026 volunteers surveyed all 21 sites in the Wharfe catchment. Phosphate was low at most of them: 13 sites were in the \"low\" band, the median was 0.08 mg/l, and only one site, on the River Wharfe, was \"elevated\" at 0.63 mg/l. E. coli was more varied, with 16 of 21 sites in the \"high\" band (1,001 to 10,000), up to 9,600 on the River Wharfe, while 5 sites were in the \"low\" or \"moderate\" bands (up to 1,000), including readings of 0. Volunteers did not record any possible sources of pollution.",
       "facts": {
         "sitesInCatchment": 21,
         "sitesSurveyed": 21,
@@ -878,7 +894,7 @@
           }
         },
         "ecoli": {
-          "unit": "cfu",
+          "unit": "cfu/100 ml",
           "readings": 21,
           "lowest": {
             "site": "WC20",
@@ -888,16 +904,18 @@
           "highest": {
             "site": "WC11",
             "river": "River Wharfe",
-            "value": 96
+            "value": 9600
           },
-          "median": 22,
+          "median": 2200,
           "bands": {
-            "Good (under 10 cfu)": 4,
-            "Bad (10 cfu or more)": 17
+            "Low (up to 100 cfu/100 ml)": 2,
+            "Moderate (101 to 1,000 cfu/100 ml)": 3,
+            "High (1,001 to 10,000 cfu/100 ml)": 16,
+            "Very high (over 10,000 cfu/100 ml)": 0
           }
         }
       },
-      "factsHash": "81d67141bb5b47a4",
+      "factsHash": "0bc6fd5bbaa92130",
       "generatedAt": "2026-11-03T15:53:09.880Z",
       "approved": true,
       "reviewedAt": "2026-11-03",
@@ -952,7 +970,7 @@
         "reviewedAt": "2026-11-03",
         "reviewedBy": "Alfie Kelly"
       },
-      "thresholdsHash": "65dd0915663e9e5e"
+      "thresholdsHash": "9fdcebc4d6bf9f70"
     }
   ]
 }

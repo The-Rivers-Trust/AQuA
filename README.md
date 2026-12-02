@@ -136,7 +136,7 @@ npm run check:thresholds
 to check it, and commit. The dashboard (maps, legends, league table, bar charts, catchment summaries) reads the file when it loads, so a change shows up as soon as GitHub Pages has redeployed.
 
 - A band's `max` is its own upper limit, inclusive; the last band has no `max` and catches everything above. Bands run from lowest to highest.
-- Labels are free text, so if you move a limit also update any number in the label (e.g. "Good (under 10 cfu)" with `"max": 9`).
+- Labels are free text, so if you move a limit also update any number in the label (e.g. "Low (up to 100 cfu/100 ml)" with `"max": 100`).
 - If the file has a mistake (a missing comma, bands out of order, a colour that isn't `#rrggbb`) the dashboard shows a red message saying what's wrong instead of starting, and the check above prints the same message.
 - The catchment summaries quote thresholds in their text. After changing one, run `npm run catchment:facts` then the summary generator: summaries written under the old thresholds are rewritten as unapproved drafts to review again.
 - Metals have no thresholds yet; when they are agreed they can be added to this file.

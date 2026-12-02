@@ -240,7 +240,7 @@ function surveyCard(s) {
     </dl>
     <div class="surveyReadings">
       ${readingRow("phosphate", s.phosphate_ppm, s.phosphate_qa)}
-      ${readingRow("ecoli", s.ecoli_cfu, s.ecoli_qa)}
+      ${readingRow("ecoli", s.ecoli_per_100ml, s.ecoli_qa)}
     </div>`;
 
   // A phone puts the two readings straight under the season.

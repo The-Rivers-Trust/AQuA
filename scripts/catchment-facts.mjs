@@ -103,7 +103,7 @@ function metalsFacts(sampled, catchmentSites) {
 
 const [sites, records, metalRows] = await Promise.all([
   queryAll(AQUA.sitesUrl, "site_name,Catchment,River_Waterbody,case_study_group"),
-  queryAll(AQUA.citizenScienceUrl, "site_name,season_year,field_date,water_flow,pollution_sources_combined,phosphate_ppm,ecoli_cfu"),
+  queryAll(AQUA.citizenScienceUrl, "site_name,season_year,field_date,water_flow,pollution_sources_combined,phosphate_ppm,ecoli_per_100ml"),
   queryAll(AQUA.metalsUrl, "*"),
 ]);
 

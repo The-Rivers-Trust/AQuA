@@ -60,7 +60,7 @@ export const AQUA = {
   citizenScienceFields: [
     "OBJECTID", "site_name", "season_year", "field_date", "field_time", "analysis_date", "analysis_time",
     "current_weather", "weather_last_24h", "water_flow", "water_level", "pollution_sources_combined",
-    "phosphate_ppm", "phosphate_qa", "ecoli_cfu", "ecoli_qa",
+    "phosphate_ppm", "phosphate_qa", "ecoli_per_100ml", "ecoli_qa",
     // Control blanks (quality control): collected? what for? E. coli result and plate photo.
     "qcb_collected", "qcb_analysis_status", "qcb_ecoli_cfu", "qcb_plate_photo",
     // Epicollect photo links (not every survey has all of them).

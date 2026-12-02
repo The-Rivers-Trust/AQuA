@@ -154,7 +154,7 @@ function bandIndex(metric, value) {
   return i < 0 ? metric.bands.length - 1 : i;
 }
 
-// The bands counted as "worst": phosphate High and Very High, E. coli Bad.
+// The bands counted as "worst": phosphate High and Very High, E. coli High and Very high.
 function worstBandStart(metric) {
   return Math.max(1, metric.bands.length - 2);
 }

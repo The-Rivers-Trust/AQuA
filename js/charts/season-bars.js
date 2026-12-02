@@ -35,7 +35,7 @@ const SHORT_LABEL_WIDTH = 42; // ...and a short one ("Sum 26")
 let chartCount = 0; // gives each chart's clip path its own id
 
 // Where each band ends on the axis (the last band has no end). A count's
-// inclusive "max: 9" really ends at 10, between 9 and 10 cfu.
+// inclusive "max: 100" really ends at 101, just above 100 cfu/100 ml.
 function boundaries(metric) {
   const step = metric.decimals === 0 ? 1 : 0;
   return metric.bands.filter((b) => b.max != null).map((b) => b.max + step);

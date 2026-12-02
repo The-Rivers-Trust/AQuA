@@ -45,7 +45,7 @@ const JOINED_FIELDS = [
   { name: "water_level", type: "string" },
   { name: "phosphate_ppm", type: "double" },
   { name: "phosphate_qa", type: "string" },
-  { name: "ecoli_cfu", type: "integer" },
+  { name: "ecoli_per_100ml", type: "double" },
   { name: "ecoli_qa", type: "string" },
   ...Object.keys(METRICS).map((key) => ({ name: `${key}_band`, type: "string" })),
 ];
@@ -174,7 +174,7 @@ async function buildGraphics() {
       water_level: record?.water_level ?? null,
       phosphate_ppm: record?.phosphate_ppm ?? null,
       phosphate_qa: record?.phosphate_qa ?? null,
-      ecoli_cfu: record?.ecoli_cfu ?? null,
+      ecoli_per_100ml: record?.ecoli_per_100ml ?? null,
       ecoli_qa: record?.ecoli_qa ?? null,
     };
     for (const [key, metric] of Object.entries(METRICS)) {
