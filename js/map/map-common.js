@@ -95,7 +95,7 @@ export function swatch(color) {
 // "Showing N sites in the selected band(s). Show all" / "Click a ... ".
 export function legendPickNote(picking, shownCount, pickedCount, hint) {
   if (!picking) return `<p class="legendNote">${escapeHtml(hint)}</p>`;
-  return `<p class="legendNote">Showing ${shownCount} site${shownCount === 1 ? "" : "s"} in the selected band${pickedCount === 1 ? "" : "s"}.
+  return `<p class="legendNote">Showing ${shownCount} site${shownCount === 1 ? "" : "s"} in the selected ${pickedCount === 1 ? "category" : "categories"}.
     <button type="button" class="legendShowAll" data-action="show-all">Show all</button></p>`;
 }
 

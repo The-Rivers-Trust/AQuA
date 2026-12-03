@@ -87,7 +87,7 @@ export function readingsStripHtml({ rows, key, metric, selected, log = false }) 
         <span><i class="stripKeyDot stripKeyDot--sel"></i>${selected ? `${escapeHtml(selected)} Catchment` : "Picked catchment"}</span>
         <span><i class="stripKeyDot"></i>Other catchments</span>
         <span><i class="stripKeyAvg"></i>Catchment average</span>
-        <span><i class="stripKeyLimit"></i>Band limit</span>
+        <span><i class="stripKeyLimit"></i>Threshold</span>
       </p>
     </figure>`;
 }

@@ -86,7 +86,10 @@
                 </calcite-label>
               </div>
 
-              <div class="legend" id="mapLegend"></div>
+              <div class="legendGroup">
+                <div class="legend" id="mapLegend"></div>
+                <calcite-button id="metricInfoButton" class="metricInfoButton" appearance="outline" kind="neutral" icon-start="information" width="full" hidden></calcite-button>
+              </div>
 
               <p class="muted hint" id="csHint">Click a site on the map to see its details.</p>
             </div>
@@ -225,6 +228,11 @@
         </section>
       </main>
     </div>
+
+    <!-- What a measure is and how to read it (js/map/metric-info.js). -->
+    <calcite-dialog id="metricInfoDialog" heading="Understanding" modal width="m">
+      <div class="infoBody" id="metricInfoBody"></div>
+    </calcite-dialog>
 
     <!-- Survey photos, enlarged in the page (js/map/photo-viewer.js). -->
     <calcite-dialog id="photoDialog" heading="Survey photo" modal width="l">

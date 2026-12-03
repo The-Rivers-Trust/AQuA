@@ -102,7 +102,7 @@ const STEPS = [
     target: () => $(".sidePanel", visibleView()),
     placement: "right",
     title: "Choose what the map shows",
-    body: "Colour the sites by phosphate or E. coli, or just show where they are. Click an item in the key to show only the sites in that band.",
+    body: "Colour the sites by phosphate or E. coli, or just show where they are. Click an item in the key to show only the sites in that category.",
   },
   {
     tab: "map",

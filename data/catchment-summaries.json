@@ -3,7 +3,7 @@
     {
       "catchment": "Derwent",
       "season": "Summer26",
-      "summary": "In summer 2026 volunteers surveyed all 4 sites in the Derwent catchment. Phosphate was in the \"slightly elevated\" band at every site, from 0.13 mg/l on Thornton Beck to 0.22 mg/l on the River Derwent. E. coli was in the \"high\" band (1,001 to 10,000) at all four sites, from 1,200 on the River Derwent to 4,700 on Thornton Beck. Volunteers noted things such as livestock and built-up areas near some sites.",
+      "summary": "In summer 2026 volunteers surveyed all 4 sites in the Derwent catchment. Phosphate was in the \"slightly elevated\" category at every site, from 0.13 mg/l on Thornton Beck to 0.22 mg/l on the River Derwent. E. coli was in the \"high\" category (1,001 to 10,000) at all four sites, from 1,200 on the River Derwent to 4,700 on Thornton Beck. Volunteers noted things such as livestock and built-up areas near some sites.",
       "facts": {
         "sitesInCatchment": 4,
         "sitesSurveyed": 4,
@@ -111,7 +111,7 @@
     {
       "catchment": "Foss",
       "season": "Summer26",
-      "summary": "In summer 2026 volunteers surveyed all 20 sites in the Foss catchment. Phosphate was the main concern: 13 of the 19 readings were in the \"very high\" band, the typical (median) reading was 1.35 mg/l, and the highest was 2.5 mg/l on South Beck. Only the River Foss site FC01, at 0.1 mg/l, was in the \"low\" band. E. coli looked better, with 16 of 20 sites in the \"low\" or \"moderate\" bands (up to 1,000), though four were in the \"high\" band (1,001 to 10,000), up to 5,600 on Howl Beck. Volunteers noted duckweed, litter and urban drainage near some sites.",
+      "summary": "In summer 2026 volunteers surveyed all 20 sites in the Foss catchment. Phosphate was the main concern: 13 of the 19 readings were in the \"very high\" category, the typical (median) reading was 1.35 mg/l, and the highest was 2.5 mg/l on South Beck. Only the River Foss site FC01, at 0.1 mg/l, was in the \"low\" category. E. coli looked better, with 16 of 20 sites in the \"low\" or \"moderate\" categories (up to 1,000), though four were in the \"high\" category (1,001 to 10,000), up to 5,600 on Howl Beck. Volunteers noted duckweed, litter and urban drainage near some sites.",
       "facts": {
         "sitesInCatchment": 20,
         "sitesSurveyed": 20,
@@ -219,7 +219,7 @@
     {
       "catchment": "Gledhow Lake",
       "season": "Summer26",
-      "summary": "In summer 2026 volunteers surveyed 7 of the 9 sites in the Gledhow Lake catchment, and the results were mixed. Phosphate ranged from 0.05 mg/l to 2.11 mg/l, both on Gledhow Beck, with a median of 0.43 mg/l and two sites in the \"very high\" band. For E. coli, three sites were in the \"low\" band (up to 100), three in the \"high\" band (1,001 to 10,000) and one in the \"very high\" band (over 10,000), the highest being 12,800. Volunteers noted urban and residential drainage near some sites.",
+      "summary": "In summer 2026 volunteers surveyed 7 of the 9 sites in the Gledhow Lake catchment, and the results were mixed. Phosphate ranged from 0.05 mg/l to 2.11 mg/l, both on Gledhow Beck, with a median of 0.43 mg/l and two sites in the \"very high\" category. For E. coli, three sites were in the \"low\" category (up to 100), three in the \"high\" category (1,001 to 10,000) and one in the \"very high\" category (over 10,000), the highest being 12,800. Volunteers noted urban and residential drainage near some sites.",
       "facts": {
         "sitesInCatchment": 9,
         "sitesSurveyed": 7,
@@ -327,7 +327,7 @@
     {
       "catchment": "Holme",
       "season": "Summer26",
-      "summary": "In summer 2026 volunteers surveyed all 13 sites in the Holme catchment, with phosphate readings at 10 of them. Phosphate was mostly low: six readings were in the \"low\" band and the highest was 0.62 mg/l on Hall Dike. E. coli was more of a concern, with 9 of 13 sites in the \"high\" or \"very high\" bands (over 1,000) and a high of 71,200 on the River Holme, while the Fox Clough site read 0 for E. coli and was low for phosphate. Volunteers noted a range of possible sources of pollution near some sites.",
+      "summary": "In summer 2026 volunteers surveyed all 13 sites in the Holme catchment, with phosphate readings at 10 of them. Phosphate was mostly low: six readings were in the \"low\" category and the highest was 0.62 mg/l on Hall Dike. E. coli was more of a concern, with 9 of 13 sites in the \"high\" or \"very high\" categories (over 1,000) and a high of 71,200 on the River Holme, while the Fox Clough site read 0 for E. coli and was low for phosphate. Volunteers noted a range of possible sources of pollution near some sites.",
       "facts": {
         "sitesInCatchment": 13,
         "sitesSurveyed": 13,
@@ -435,7 +435,7 @@
     {
       "catchment": "Nidd",
       "season": "Summer26",
-      "summary": "In summer 2026 volunteers surveyed all 18 sites in the Nidd catchment, with phosphate readings at 15 of them. Phosphate stayed fairly low: no reading was in the \"high\" or \"very high\" bands, and the median was 0.18 mg/l, from 0 on the River Nidd to 0.58 mg/l on Cockhill Beck. E. coli was higher, with 11 of 18 sites in the \"high\" or \"very high\" bands (over 1,000), up to 25,600 on Oak Beck, while 7 sites were in the \"moderate\" band (101 to 1,000). A volunteer noted a small patch of foam at one site.",
+      "summary": "In summer 2026 volunteers surveyed all 18 sites in the Nidd catchment, with phosphate readings at 15 of them. Phosphate stayed fairly low: no reading was in the \"high\" or \"very high\" categories, and the median was 0.18 mg/l, from 0 on the River Nidd to 0.58 mg/l on Cockhill Beck. E. coli was higher, with 11 of 18 sites in the \"high\" or \"very high\" categories (over 1,000), up to 25,600 on Oak Beck, while 7 sites were in the \"moderate\" category (101 to 1,000). A volunteer noted a small patch of foam at one site.",
       "facts": {
         "sitesInCatchment": 18,
         "sitesSurveyed": 18,
@@ -543,7 +543,7 @@
     {
       "catchment": "Ouse",
       "season": "Summer26",
-      "summary": "In summer 2026 volunteers surveyed all 4 sites in the Ouse catchment. Phosphate readings were all in the \"elevated\" band, between 0.4 and 0.5 mg/l. E. coli was less of a concern: one site was in the \"low\" band (up to 100) and three in the \"moderate\" band (101 to 1,000), with readings from 0 to 400. Volunteers did not record any possible sources of pollution at these sites. With only four sites surveyed, this is a small picture of a large river.",
+      "summary": "In summer 2026 volunteers surveyed all 4 sites in the Ouse catchment. Phosphate readings were all in the \"elevated\" category, between 0.4 and 0.5 mg/l. E. coli was less of a concern: one site was in the \"low\" category (up to 100) and three in the \"moderate\" category (101 to 1,000), with readings from 0 to 400. Volunteers did not record any possible sources of pollution at these sites. With only four sites surveyed, this is a small picture of a large river.",
       "facts": {
         "sitesInCatchment": 4,
         "sitesSurveyed": 4,
@@ -651,7 +651,7 @@
     {
       "catchment": "Rye",
       "season": "Summer26",
-      "summary": "In summer 2026 volunteers surveyed all 7 sites in the Rye catchment. Phosphate was low or slightly elevated at five sites, with a median of 0.15 mg/l, though the River Rye site RC01 reached 0.82 mg/l, in the \"high\" band. E. coli was in the \"high\" or \"very high\" bands (over 1,000) at five of the seven sites, up to 17,700 on the River Seven, while Costa Beck read just 200. Volunteers noted nearby roads and farmland and, at one site, an object in the river.",
+      "summary": "In summer 2026 volunteers surveyed all 7 sites in the Rye catchment. Phosphate was low or slightly elevated at five sites, with a median of 0.15 mg/l, though the River Rye site RC01 reached 0.82 mg/l, in the \"high\" category. E. coli was in the \"high\" or \"very high\" categories (over 1,000) at five of the seven sites, up to 17,700 on the River Seven, while Costa Beck read just 200. Volunteers noted nearby roads and farmland and, at one site, an object in the river.",
       "facts": {
         "sitesInCatchment": 7,
         "sitesSurveyed": 7,
@@ -759,7 +759,7 @@
     {
       "catchment": "Waterloo Lake",
       "season": "Summer26",
-      "summary": "In summer 2026 volunteers surveyed all 10 sites in the Waterloo Lake catchment, with phosphate readings at 9. Five readings were in the \"low\" band, including 0 on Ram Wood Beck, but two were \"very high\", up to 1.08 mg/l in Roundhay Park upper lake. E. coli was in the \"low\" or \"moderate\" bands (up to 1,000) at 7 of 10 sites; the highest reading, 2,400, was at Waterloo Lake itself. Volunteers noted water birds, swans, litter and residential drainage near some sites.",
+      "summary": "In summer 2026 volunteers surveyed all 10 sites in the Waterloo Lake catchment, with phosphate readings at 9. Five readings were in the \"low\" category, including 0 on Ram Wood Beck, but two were \"very high\", up to 1.08 mg/l in Roundhay Park upper lake. E. coli was in the \"low\" or \"moderate\" categories (up to 1,000) at 7 of 10 sites; the highest reading, 2,400, was at Waterloo Lake itself. Volunteers noted water birds, swans, litter and residential drainage near some sites.",
       "facts": {
         "sitesInCatchment": 10,
         "sitesSurveyed": 10,
@@ -867,7 +867,7 @@
     {
       "catchment": "Wharfe",
       "season": "Summer26",
-      "summary": "In summer 2026 volunteers surveyed all 21 sites in the Wharfe catchment. Phosphate was low at most of them: 13 sites were in the \"low\" band, the median was 0.08 mg/l, and only one site, on the River Wharfe, was \"elevated\" at 0.63 mg/l. E. coli was more varied, with 16 of 21 sites in the \"high\" band (1,001 to 10,000), up to 9,600 on the River Wharfe, while 5 sites were in the \"low\" or \"moderate\" bands (up to 1,000), including readings of 0. Volunteers did not record any possible sources of pollution.",
+      "summary": "In summer 2026 volunteers surveyed all 21 sites in the Wharfe catchment. Phosphate was low at most of them: 13 sites were in the \"low\" category, the median was 0.08 mg/l, and only one site, on the River Wharfe, was \"elevated\" at 0.63 mg/l. E. coli was more varied, with 16 of 21 sites in the \"high\" category (1,001 to 10,000), up to 9,600 on the River Wharfe, while 5 sites were in the \"low\" or \"moderate\" categories (up to 1,000), including readings of 0. Volunteers did not record any possible sources of pollution.",
       "facts": {
         "sitesInCatchment": 21,
         "sitesSurveyed": 21,

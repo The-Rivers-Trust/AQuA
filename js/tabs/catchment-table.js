@@ -207,7 +207,7 @@ function compareMetric(rows, row, key) {
           rankInfo(top.value, readingValues, "readings"), `${name} reading`,
           `Ranked against all ${readingValues.length} readings`)}
         ${tile(`${inWorst(mine)} of ${mine.length} <small>(${Math.round(share(mine) * 100)}%)</small>`, `Readings in ${worstLabels}`,
-          rankInfo(share(mine), shares, "catchments"), "share of readings in these bands",
+          rankInfo(share(mine), shares, "catchments"), "share of readings in these categories",
           `Ranked against ${shares.length} catchments`)}
       </ul>
       ${readingsStripHtml({ rows, key, metric, selected: row.catchment, log: key === "ecoli" })}

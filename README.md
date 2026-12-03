@@ -112,7 +112,7 @@ The **Catchment Explorer** tab (the summaries, the all-catchments table and the 
 
 Each new season:
 
-1. `npm run catchment:facts` - works out the numbers for every catchment (sites surveyed, phosphate and E. coli bands, volunteers' pollution notes) into `data/catchment-facts.json`. No key needed.
+1. `npm run catchment:facts` - works out the numbers for every catchment (sites surveyed, phosphate and E. coli categories, volunteers' pollution notes) into `data/catchment-facts.json`. No key needed.
 2. Run the summary generator (kept outside this project) - it writes a summary of each catchment from those facts into `data/catchment-summaries.json`, every one saved with `"approved": false`. A summary whose facts haven't changed is left alone (`--force` redoes all, `--only Foss` redoes one).
 3. Review: open the dashboard with `?drafts` on the address (e.g. `http://localhost:8080/?drafts`) to see the drafts. Edit any text in `data/catchment-summaries.json`, then set `"approved": true` and add `"reviewedAt": "2026-09-01"` (and `"reviewedBy"`).
 4. Commit the JSON. Only approved summaries are shown on the live dashboard; until there are some it says they are being prepared.
@@ -127,7 +127,7 @@ The **Groups** tab shows a card for every group and, once one is picked, a drill
 
 ## Thresholds
 
-The bands for phosphate and E. coli - where each band ends, its name and its colour - are in **`data/thresholds.json`**, not in the code. To change one, edit that file on GitHub (or locally), run
+The categories for phosphate and E. coli - where each category ends, its name and its colour - are in **`data/thresholds.json`**, not in the code. To change one, edit that file on GitHub (or locally), run
 
 ```bash
 npm run check:thresholds
@@ -135,8 +135,8 @@ npm run check:thresholds
 
 to check it, and commit. The dashboard (maps, legends, league table, bar charts, catchment summaries) reads the file when it loads, so a change shows up as soon as GitHub Pages has redeployed.
 
-- A band's `max` is its own upper limit, inclusive; the last band has no `max` and catches everything above. Bands run from lowest to highest.
+- A category's `max` is its own upper threshold, inclusive; the last category has no `max` and catches everything above. Categories run from lowest to highest.
 - Labels are free text, so if you move a limit also update any number in the label (e.g. "Low (up to 100 cfu/100 ml)" with `"max": 100`).
-- If the file has a mistake (a missing comma, bands out of order, a colour that isn't `#rrggbb`) the dashboard shows a red message saying what's wrong instead of starting, and the check above prints the same message.
+- If the file has a mistake (a missing comma, categories out of order, a colour that isn't `#rrggbb`) the dashboard shows a red message saying what's wrong instead of starting, and the check above prints the same message.
 - The catchment summaries quote thresholds in their text. After changing one, run `npm run catchment:facts` then the summary generator: summaries written under the old thresholds are rewritten as unapproved drafts to review again.
 - Metals have no thresholds yet; when they are agreed they can be added to this file.

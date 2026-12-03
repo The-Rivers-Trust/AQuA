@@ -24,6 +24,7 @@ import {
   setupMap, zoomToLayer, markerSymbol, legendRow, legendToggleRow, swatch, legendPickNote,
   handleLegendPick, restoreLegendFocus, SITE_LAYER_FIELDS,
 } from "../map/map-common.js";
+import { setMetricInfo } from "../map/metric-info.js";
 import { setupLayersPanel } from "../map/layers-panel.js";
 import { initSitePanel, registerSiteLayer, selectSite, refreshSite } from "../map/site-panel.js";
 import { buildSitePanelContent, trendsSection } from "../map/site-sections.js";
@@ -293,7 +294,7 @@ function renderLeague() {
   const rows = visibleSites();
   const notes = [];
   if (hasActiveFilters()) notes.push("site filters");
-  if (state.metric !== SITES_VIEW && state.bands.size) notes.push("legend bands");
+  if (state.metric !== SITES_VIEW && state.bands.size) notes.push("legend categories");
   renderLeagueTable(state.els.leagueEl, {
     rows,
     metric: state.metric,
@@ -326,6 +327,7 @@ export async function showSiteOnMap(siteName) {
 function renderLegend() {
   const { legendEl } = state.els;
   renderPhoneBar();
+  setMetricInfo(state.metric);
   const graphics = state.layer.source.toArray().filter((g) => matchesFilters(g.attributes));
   const withRecord = graphics.filter((g) => g.attributes.has_record).length;
   const season = escapeHtml(formatSeason(state.season) || "–");
@@ -364,8 +366,8 @@ function renderLegend() {
   const shown = graphics.filter((g) => state.bands.has(g.attributes[bandField])).length;
   legendEl.innerHTML = `
     <p class="legendTitle">${escapeHtml(metric.label)} (${escapeHtml(metric.unit)}), ${season}</p>
-    <ul class="legendList" aria-label="Filter the map by ${escapeHtml(metric.label)} band">${rows}</ul>
-    ${legendPickNote(picking, shown, state.bands.size, "Click a band to show only those sites.")}
+    <ul class="legendList" aria-label="Filter the map by ${escapeHtml(metric.label)} category">${rows}</ul>
+    ${legendPickNote(picking, shown, state.bands.size, "Click a category to show only those sites.")}
     ${filteredNote}`;
 }
 
@@ -396,7 +398,7 @@ function renderPhoneBar() {
     .join("");
   keyEl.innerHTML = `
     <p class="phoneKeyTitle">${escapeHtml(metric.label)} (${escapeHtml(metric.unit)}), ${escapeHtml(formatSeason(state.season) || "–")}. Tap a site for its results.</p>
-    <ul class="phoneKeyList" aria-label="Filter the map by ${escapeHtml(metric.label)} band">${rows}</ul>`;
+    <ul class="phoneKeyList" aria-label="Filter the map by ${escapeHtml(metric.label)} category">${rows}</ul>`;
 }
 
 function onLegendClick(event) {

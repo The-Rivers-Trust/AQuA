@@ -109,7 +109,7 @@ export function renderDownstreamChart(containerEl, { title, subtitle, unit, poin
         <summary>Data table</summary>
         <div class="tableScroll">
           <table class="leagueTable">
-            <thead><tr><th>Order</th><th>Site</th><th>River / waterbody</th><th class="leagueColNum">Reading</th><th>Band</th></tr></thead>
+            <thead><tr><th>Order</th><th>Site</th><th>River / waterbody</th><th class="leagueColNum">Reading</th><th>Category</th></tr></thead>
             <tbody>${tableRows}</tbody>
           </table>
         </div>
