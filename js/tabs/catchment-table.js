@@ -180,7 +180,7 @@ function compareMetric(rows, row, key) {
 
   // Share of readings in the worst bands, ranked against the other catchments.
   const start = worstBandStart(metric);
-  const worstLabels = metric.bands.slice(start).map((b) => b.label).join(" or ");
+  const worstLabels = metric.bands.slice(start).map((b) => b.label.replace(/ \(.*\)$/, "")).join(" or ");
   const inWorst = (readings) => readings.filter((r) => bandIndex(metric, r.value) >= start).length;
   const share = (readings) => inWorst(readings) / readings.length;
   const shares = rows.filter((r) => r.readings[key].length).map((r) => share(r.readings[key]));
