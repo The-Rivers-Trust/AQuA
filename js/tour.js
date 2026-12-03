@@ -46,7 +46,7 @@ const STEPS = [
     tab: "map",
     placement: "center",
     title: "Welcome to the AQuA dashboard",
-    body: "Volunteers across Yorkshire test their local rivers for phosphate and E. coli, and some sites are also tested in a lab for metals. This dashboard brings those results together. This short tour shows you around - it takes about a minute.",
+    body: "The AQuA project focuses on co-creating & using new citizen science tools which measure environmental endpoints not typically studied by citizen science to better understand chemical and microbial contaminants in Yorkshire’s rivers and lakes via excellent, inclusive, and engaged environmental science. The AQuA dashboard showcases data collected during the project. This short tour shows you around - it takes about a minute.",
   },
   {
     tab: "map",
