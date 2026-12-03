@@ -293,9 +293,6 @@ function renderLegend() {
   const filteredNote = hasActiveFilters()
     ? `<p class="legendNote">Showing ${graphics.length} of ${state.sites.length} sites (filtered).</p>`
     : "";
-  const seasonNote = state.seasonal
-    ? ""
-    : `<p class="legendNote">Metals results aren't split by season yet, so every result is shown whatever season is picked above.</p>`;
 
   const metal = currentMetal();
   if (!metal) {
@@ -303,7 +300,6 @@ function renderLegend() {
     legendEl.innerHTML = `
       <ul class="legendList">${legendRow(SITE_COLOR, "AQuA site", graphics.length)}</ul>
       <p class="legendNote">${withSample} of ${graphics.length} sites have metals results${state.seasonal ? ` for ${escapeHtml(formatSeason(state.season))}` : ""}.</p>
-      ${seasonNote}
       ${filteredNote}`;
     return;
   }
@@ -336,7 +332,6 @@ function renderLegend() {
     ${metal.detected ? sizeKey(metal) : `<p class="legendNote">Below the limit of detection at every site with a result.</p>`}
     <ul class="legendList" aria-label="Filter the map by ${escapeHtml(metal.label)} result">${rows}</ul>
     ${legendPickNote(picking, shown, state.picked.size, "Click a row to show only those sites.")}
-    ${seasonNote}
     ${filteredNote}`;
 }
 
