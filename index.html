@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AQuA Dashboard (beta)</title>
+  <title>AQuA Dashboard (Beta)</title>
   <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
 
   <link rel="stylesheet" id="arcgisThemeLink" href="https://js.arcgis.com/5.1/esri/themes/dark/main.css" />
@@ -37,7 +37,8 @@
 <body>
   <calcite-shell>
     <calcite-navigation slot="header">
-      <calcite-navigation-logo slot="logo" heading="AQuA Dashboard (beta)" icon="beaker"></calcite-navigation-logo>
+      <calcite-navigation-logo slot="logo" heading="AQuA Dashboard (Beta)" icon="beaker"></calcite-navigation-logo>
+      <calcite-action slot="content-start" id="betaInfoButton" icon="information" scale="s" text="About this beta release" title="About this beta release"></calcite-action>
       <div slot="content-end" class="headerActions">
         <!-- Dashboard-wide filters: apply to every tab (js/filters.js). -->
         <div class="headerFilters" role="group" aria-label="Filter data">
@@ -229,6 +230,13 @@
         </section>
       </main>
     </div>
+
+    <!-- The (i) beside "Beta" in the header (js/beta-notice.js). -->
+    <calcite-dialog id="betaDialog" heading="About this beta release" modal width="s">
+      <div class="infoBody">
+        <p>This is a beta release and intended for stakeholder testing and evaluation only. This dashboard and the data within it should not be used as evidence of pollution sources or regulatory compliance.</p>
+      </div>
+    </calcite-dialog>
 
     <!-- What a measure is and how to read it (js/map/metric-info.js). -->
     <calcite-dialog id="metricInfoDialog" heading="Understanding" modal width="m">

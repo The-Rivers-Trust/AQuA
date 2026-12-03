@@ -390,7 +390,7 @@ function renderPhoneBar() {
     .map((band) => legendToggleRow({
       key: band.key,
       swatchHtml: swatch(band.color),
-      label: band.label,
+      label: band.label.replace(/ \(.*\)$/, ""), // E. coli's "(up to 100 cfu/100 ml)" is too long for the phone
       count: graphics.filter((g) => g.attributes[`${state.metric}_band`] === band.key).length,
       selected: state.bands.has(band.key),
       picking,

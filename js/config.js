@@ -8,7 +8,7 @@
 
 import { loadThresholds } from "./thresholds.js";
 
-export const APP_TITLE = "AQuA Dashboard (beta)";
+export const APP_TITLE = "AQuA Dashboard (Beta)";
 
 export const MAP = {
   // Roughly centred on Yorkshire.

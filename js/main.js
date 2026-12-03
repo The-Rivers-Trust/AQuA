@@ -21,6 +21,7 @@ import { initDownstreamPlots } from "./tabs/downstream-plots.js";
 import { initCatchmentSummaries } from "./tabs/catchment-summaries.js";
 import { initGroupsTab } from "./tabs/groups-tab.js";
 import { initTour } from "./tour.js";
+import { initBetaNotice } from "./beta-notice.js";
 import { initGroupLink, arrivedByGroupLink } from "./deep-link.js";
 import { initDataTab } from "./tabs/data-tab.js";
 
@@ -172,3 +173,4 @@ onPhoneChange(leaveDesktopOnlyTab);
 startTab("map"); // the tab marked selected in index.html
 initGroupLink(filtersReady).catch((error) => console.error("AQuA dashboard: group link failed:", error));
 initTour(document.getElementById("tourButton"), { offer: !arrivedByGroupLink() });
+initBetaNotice();

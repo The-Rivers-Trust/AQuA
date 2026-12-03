@@ -141,11 +141,14 @@ export function createSeasonBars({ metricKey, view }) {
       svg.append(svgEl("line", { x1: MARGIN.left, x2: width - MARGIN.right, y1: y(bounds[i]), y2: y(bounds[i]), stroke: band.color, "stroke-width": 1, "stroke-opacity": LINE_OPACITY }));
       ticks.push(bounds[i]);
     });
+    // The label is the band's own limit (1,000), not the line's position
+    // (1,001) for a count.
+    const step = metric.decimals === 0 ? 1 : 0;
     let lastY = Infinity;
     for (const t of ticks) {
       if (Math.abs(lastY - y(t)) < 8.5) continue;
       lastY = y(t);
-      svg.append(svgEl("text", { x: MARGIN.left - 7, y: y(t) + 3, "text-anchor": "end", class: "barTick" }, tickText(t)));
+      svg.append(svgEl("text", { x: MARGIN.left - 7, y: y(t) + 3, "text-anchor": "end", class: "barTick" }, tickText(t === 0 ? 0 : t - step)));
     }
 
     // Bars, value labels, x labels.
