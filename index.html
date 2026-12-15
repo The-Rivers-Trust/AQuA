@@ -56,6 +56,10 @@
         </div>
         <calcite-action id="tourButton" icon="question" text="Take a tour" title="Take a tour of the dashboard"></calcite-action>
         <calcite-action id="themeToggle" icon="brightness" text="Switch theme" title="Switch between dark and light"></calcite-action>
+        <!-- The feedback form (Microsoft Forms) opens in a new tab. -->
+        <calcite-button id="feedbackButton" class="feedbackButton" scale="s" appearance="outline" kind="neutral" icon-start="speech-bubble"
+          href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=qO3qvR3IzkWGPlIypTW3y_qduYz9fD5KoPV_mF_ZomJUNzZGVTc3S1NGOVJaOEZER0hETlY3NzRIVi4u"
+          target="_blank" rel="noopener noreferrer" label="Give feedback (opens in a new tab)"><span class="feedbackText">Give feedback</span></calcite-button>
       </div>
     </calcite-navigation>
 
@@ -234,7 +238,10 @@
     <!-- The (i) beside "Beta" in the header (js/beta-notice.js). -->
     <calcite-dialog id="betaDialog" heading="About this beta release" modal width="s">
       <div class="infoBody">
-        <p>This is a beta release and intended for stakeholder testing and evaluation only. This dashboard and the data within it should not be used as evidence of pollution sources or regulatory compliance.</p>
+        <p>The AQuA Dashboard (Beta) is designed to help you visualise and explore water quality data. It provides information, not instruction.</p>
+        <p>The dashboard can help you identify patterns, compare locations, and place results in their environmental context. However, it does not identify pollution sources, determine regulatory compliance, assess safety for recreational activities, or recommend actions.</p>
+        <p>Please note that this is an early beta version of the dashboard. Additional datasets, analysis tools, and functionality will be added as the project develops. Statistical analysis and automated interpretation are not currently available.</p>
+        <p><strong>Coming soon:</strong> November 2026 sampling results.</p>
       </div>
     </calcite-dialog>
 

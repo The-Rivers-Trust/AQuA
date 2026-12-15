@@ -442,6 +442,11 @@
   min-height: 44px;
 }
 
+/* On a phone the feedback button is just its speech-bubble icon. */
+.isPhone .feedbackText {
+  display: none;
+}
+
 .isPhone #themeToggle,
 .isPhone .view[data-view="map"] .basemapAction {
   width: 44px;
